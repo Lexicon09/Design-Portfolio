@@ -92,7 +92,7 @@ const PROJECTS = [
 
   host.innerHTML = list.map((p, i) => {
     const media = p.video
-      ? `<video src="${p.video}" ${p.img ? `poster="${p.img}"` : ""} muted loop playsinline preload="metadata" aria-label="${p.title}"></video>`
+      ? `<video src="${p.video}" ${p.img ? `poster="${p.img}"` : ""} muted loop playsinline preload="none" aria-label="${p.title}"></video>`
       : p.img
       ? `<img src="${p.img}" alt="${p.title}" />`
       : p.kind === "browser" ? browser
