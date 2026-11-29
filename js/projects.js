@@ -30,6 +30,7 @@ const PROJECTS = [
   {
     title: "AttendeeHRM",
     desc: "A short line about the system, the flows and what changed.",
+    video: "IMGs/Attendeehrmvideo.mp4",
     img: "IMGs/AttendeeHRM.png",
     href: "case-attendeehrm.html",
     tags: ["Website Design", "Saas"],
@@ -60,6 +61,7 @@ const PROJECTS = [
   {
     title: "Pflux",
     desc: "A short line about the users, the constraints and the result.",
+    video: "IMGs/pfluxvideo.mp4",
     img: "IMGs/Pflux.png",
     href: "case-pflux.html",
     tags: ["Web App", "SaaS"],
