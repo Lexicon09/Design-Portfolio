@@ -1,0 +1,16 @@
+/* =====================================================
+   WORK PAGE OVERRIDES
+   ===================================================== */
+.work { padding-top: 150px; }
+.work-top { margin-bottom: 40px; }
+.work h2 {
+  font-family: var(--head); font-weight: 400;
+  font-size: clamp(1.9rem, 3.1vw, 2.7rem);
+  line-height: 1.08; letter-spacing: -0.045em; color: #141414;
+}
+
+section.blk { background: #fff; }
+
+@media (max-width: 900px) {
+  .work { padding-top: 120px; }
+}

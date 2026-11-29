@@ -1,0 +1,48 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --page: #ffffff;
+  --ink: #161616;
+  --muted: #55575b;
+  --soft: #8a8a84;
+  --line: #e4e4e2;
+  --tint: #efefea;
+  --accent: #ff6a2b;   /* flower orange: underline + full stop on the name */
+  --head: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;   /* headers */
+  --body: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;  /* subtext + everything else */
+  --sans: var(--body);
+  --mono: var(--body);
+  --gut: 7.8vw;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gut: 5vw;
+  }
+}

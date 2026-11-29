@@ -1,0 +1,136 @@
+/* =====================================================
+   YOUR PROJECTS: edit this single list for both Home & Work pages.
+   title, desc, tags -> text on each card
+   video             -> optional looping clip (e.g. IMGs/cinovideo.mp4); wins over img
+   img               -> cover image (also used as the video poster)
+   href              -> the case study page the card opens
+   ===================================================== */
+const PROJECTS = [
+  {
+    title: "Cino Wallet",
+    desc: "A short line about the problem you solved and what you designed.",
+    video: "IMGs/cinovideo.mp4",
+    href: "case-cino.html",
+    tags: ["Mobile App", "Web3"],
+    kind: "phones",
+    g: "linear-gradient(160deg,#4d8dff,#1f5fe0)",
+    a: "#2f6cf0"
+  },
+  {
+    title: "BaseConnect",
+    desc: "A short line about the users, the constraints and the result.",
+    img: "IMGs/BaseConnect.png",
+    href: "case-baseconnect.html",
+    tags: ["Web App", "Dashboard"],
+    kind: "browser",
+    g: "linear-gradient(160deg,#d8ff5a,#9be02a)",
+    a: "#1b1b1b",
+    dark: true
+  },
+  {
+    title: "AttendeeHRM",
+    desc: "A short line about the system, the flows and what changed.",
+    img: "IMGs/AttendeeHRM.png",
+    href: "case-attendeehrm.html",
+    tags: ["Website Design", "Saas"],
+    kind: "browser",
+    g: "linear-gradient(160deg,#ffb36b,#ff7a45)",
+    a: "#ff7a45"
+  },
+  {
+    title: "OceanPieces",
+    desc: "A live site you designed and built in code, in a sentence.",
+    video: "IMGs/Oceanvideo.mp4",
+    href: "case-ocean.html",
+    tags: ["Website Design", "E-commerce"],
+    kind: "phones",
+    g: "linear-gradient(160deg,#b9a2ff,#7a5cf0)",
+    a: "#7a5cf0"
+  },
+  {
+    title: "Defi Foundry",
+    desc: "A short line about the problem you solved and what you designed.",
+    img: "IMGs/Defi Foundry.png",
+    href: "case-defifoundry.html",
+    tags: ["Mobile App", "Fintech"],
+    kind: "phones",
+    g: "linear-gradient(160deg,#ff9ab0,#ff5d7e)",
+    a: "#ff5d7e"
+  },
+  {
+    title: "Pflux",
+    desc: "A short line about the users, the constraints and the result.",
+    img: "IMGs/Pflux.png",
+    href: "case-pflux.html",
+    tags: ["Web App", "SaaS"],
+    kind: "browser",
+    g: "linear-gradient(160deg,#6fe0c5,#1fb89a)",
+    a: "#1fb89a"
+  },
+  {
+    title: "StudyHub",
+    desc: "A short line about the system, the flows and what changed.",
+    img: "IMGs/StudyHub.png",
+    href: "case-studyhub.html",
+    tags: ["Mobile App", "Health"],
+    kind: "phones",
+    g: "linear-gradient(160deg,#ffd86b,#f5b50a)",
+    a: "#f5b50a"
+  }
+];
+
+(function buildCases() {
+  const host = document.getElementById("cases");
+  if (!host) return;
+
+  const limit = parseInt(host.dataset.limit || "0", 10);
+  const list = limit > 0 ? PROJECTS.slice(0, limit) : PROJECTS;
+
+  const phone = (cls) => `<div class="phone ${cls}"><b></b><i></i><i></i><i></i><i></i></div>`;
+  const browser = `<div class="browser"><div class="bar"><span></span><span></span><span></span></div>
+    <div class="pg"><b></b><i></i><i></i><div class="blocks"><u></u><u></u><u></u></div></div></div>`;
+
+  host.innerHTML = list.map((p, i) => {
+    const media = p.video
+      ? `<video src="${p.video}" ${p.img ? `poster="${p.img}"` : ""} muted loop playsinline preload="metadata" aria-label="${p.title}"></video>`
+      : p.img
+      ? `<img src="${p.img}" alt="${p.title}" />`
+      : p.kind === "browser" ? browser
+      : `<div class="phones">${phone("")}${phone("main")}${phone("")}</div>`;
+    const dark = p.dark ? "--ph:#161616;--bar:rgba(255,255,255,0.14);" : "";
+    return `
+    <article class="case reveal" style="transition-delay:${(i % 2) * 120}ms">
+      <div class="shot" style="--g:${p.g};--a:${p.a};${dark}">
+        ${media}
+        <span class="go" aria-hidden="true">↗</span>
+      </div>
+      <div class="case-meta">
+        <h3>${p.title}</h3>
+        <ul class="tags">${p.tags.map((t) => `<li>${t.trim()}</li>`).join("")}</ul>
+      </div>
+      <p class="case-desc">${p.desc}</p>
+      <a class="case-link" href="${p.href || '#'}" aria-label="View ${p.title} case study"></a>
+    </article>`;
+  }).join("");
+
+  /* remember which page a card was opened from (used by the case-study back button) */
+  const from = host.dataset.from || "work";
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".case-link")) {
+      try { sessionStorage.setItem("cameFrom", from); } catch (_) {}
+    }
+  });
+})();
+
+/* videos play only while visible on screen (saves battery and bandwidth) */
+(function lazyVideos() {
+  const vids = document.querySelectorAll(".shot video");
+  if (!vids.length) return;
+  const vio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  vids.forEach((v) => vio.observe(v));
+})();
