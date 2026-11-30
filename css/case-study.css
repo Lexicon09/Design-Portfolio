@@ -58,6 +58,13 @@
   scale: 1;
 }
 
+/* Full-image blocks marked .fit show the entire image at native ratio, no crop. */
+.media.fit img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
+
 .case-video {
   display: block; width: 100%; height: auto;
   object-fit: contain;

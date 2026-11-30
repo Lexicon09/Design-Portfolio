@@ -16,19 +16,19 @@
   window.addEventListener("resize", () => { if (window.innerWidth > 760) set(false); });
 })();
 
-/* copy phone button (reads the number from the WhatsApp link) */
-(function copyPhone() {
+/* copy email button (reads the address from the Email me link) */
+(function copyEmail() {
   const btn = document.getElementById("copyEmail");
   const link = document.getElementById("emailLink");
   if (!btn || !link) return;
 
-  const phone = link.getAttribute("href").replace("https://wa.me/", "");
+  const email = link.getAttribute("href").replace("mailto:", "");
   btn.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(phone);
+      await navigator.clipboard.writeText(email);
     } catch (err) {
       const t = document.createElement("textarea");
-      t.value = phone;
+      t.value = email;
       t.style.position = "fixed";
       t.style.opacity = "0";
       document.body.appendChild(t);
