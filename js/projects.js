@@ -104,7 +104,7 @@ const PROJECTS = [
 
   host.innerHTML = list.map((p, i) => {
     const media = p.video
-      ? `<video poster="${p.poster}" muted loop playsinline preload="metadata" aria-label="${p.title}">
+      ? `<video poster="${p.poster}" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="${p.title}">
           <source src="${p.video}.webm" type="video/webm" />
           <source src="${p.video}.mp4" type="video/mp4" />
         </video>`
@@ -131,6 +131,8 @@ const PROJECTS = [
     </article>`;
   }).join("");
 
+  document.dispatchEvent(new CustomEvent("cardsRendered", { detail: host }));
+
   /* remember which page a card was opened from (used by the case-study back button) */
   const from = host.dataset.from || "work";
   document.addEventListener("click", function (e) {
@@ -140,15 +142,45 @@ const PROJECTS = [
   });
 })();
 
-/* videos play only while visible on screen (saves battery and bandwidth) */
-(function lazyVideos() {
-  const vids = document.querySelectorAll(".shot video");
+/* mobile autoplay: muted + playsinline + explicit play() on load and viewport entry.
+   Runs on page load AND after project cards are dynamically rendered. No hover needed. */
+function initVideos(root) {
+  const scope = root || document;
+  const vids = Array.prototype.slice.call(scope.querySelectorAll("video"));
   if (!vids.length) return;
+
+  vids.forEach((v) => {
+    v.setAttribute("autoplay", "");
+    v.setAttribute("muted", "");
+    v.setAttribute("loop", "");
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    v.play().catch(() => {}); // immediate for above-the-fold videos
+  });
+
   const vio = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) e.target.play().catch(() => {});
-      else e.target.pause();
+      const v = e.target;
+      if (e.isIntersecting) {
+        v.muted = true;
+        v.playsInline = true;
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
     });
   }, { threshold: 0.25 });
+
   vids.forEach((v) => vio.observe(v));
-})();
+}
+
+function initAutoplayVideos(root) { initVideos(root); }
+
+// page load
+initVideos(document);
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => initVideos(document));
+// re-run after dynamic render: expose hook used by buildCases below
+document.addEventListener("cardsRendered", (e) => initVideos(e.target || document));

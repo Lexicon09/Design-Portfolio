@@ -1,11 +1,12 @@
-body.loading { overflow: hidden; }
-.skip-splash #loader { display: none; }
-.skip-splash body.loading { overflow: auto; }
+/* SPLASH DISABLED: body.loading { overflow: hidden; } */
+/* SPLASH DISABLED: .skip-splash #loader { display: none; } */
+/* SPLASH DISABLED: .skip-splash body.loading { overflow: auto; } */
 body.dragging, body.dragging * { cursor: grabbing !important; user-select: none; }
 
-/* =====================================================
+/* SPLASH DISABLED — original loader CSS retained; no #loader is rendered.
+   =====================================================
    LOADER  (name is written, then floats up to the top)
-   ===================================================== */
+   =====================================================
 #loader {
   position: fixed;
   inset: 0;
@@ -24,11 +25,12 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   transition: opacity 0.9s ease 0.15s;
 }
 
-#loader.lift::before { opacity: 0; }
+#loader.lift::before { opacity: 0; } */
 
+/* SPLASH DISABLED — original splash styling retained; no .signature is rendered.
 .signature {
   position: relative;
-  width: min(90vw, 760px); /* container boundary intentionally unchanged */
+  width: min(90vw, 760px);
   height: auto;
   overflow: visible;
   transform-origin: center center;
@@ -36,7 +38,6 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   transition: transform 1.2s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
-/* --lx / --ly / --ls are measured by script so the name lands exactly on the top-bar slot */
 #loader.lift .signature {
   transform: translate(var(--lx, 0px), var(--ly, 0px)) scale(var(--ls, 0.2));
   backface-visibility: hidden;
@@ -68,7 +69,6 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 
 @keyframes write { from { width: 0; } to { width: 800px; } }
 
-/* pen/cursor scaled to match uppercase cap-height */
 #pen {
   fill: var(--accent);
   opacity: 0;
@@ -80,6 +80,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 
 @keyframes pen-move { from { transform: translateX(0); } to { transform: translateX(800px); } }
 @keyframes pen-fade { 0% { opacity: 0; } 5% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
+*/
 
 /* =====================================================
    HERO
@@ -205,6 +206,8 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  position: relative;
+  transform: none; /* scene itself never shifts; only .badge (transform-origin 0 0) + .badge-in scale */
 }
 
 .card {
@@ -504,7 +507,9 @@ body.ready .d2 { transition-delay: 0.3s; }
 body.ready .d3 { transition-delay: 0.45s; }
 
 .seg.rise, .tools.rise { transform: translateY(-14px); }
-.badge.rise, .rope.rise { transform: none; transition: opacity 1s ease 0.5s; }
+.badge.rise, .rope.rise { transform: none; transition: opacity 0.4s ease 0.05s; }
+/* The rope renderer owns .badge transform; no .rise translate on it. */
+.badge.rise { transform: none; }
 
 @media (max-width: 960px) {
   .hero {

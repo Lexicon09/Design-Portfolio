@@ -40,6 +40,7 @@ function startSequence() {
   runSequence();
 }
 
+/* SPLASH DISABLED — splash startup is bypassed; homepage is immediately visible.
 (function () {
   const fonts = document.fonts
     ? Promise.all([
@@ -51,6 +52,7 @@ function startSequence() {
   const limit = new Promise((resolve) => setTimeout(resolve, 2500));
   Promise.race([fonts, limit]).then(startSequence);
 })();
+*/
 
 /* =====================================================
    ID CARD · ROPE PHYSICS
@@ -218,17 +220,25 @@ function startSequence() {
   scene.addEventListener("dragstart", (e) => e.preventDefault());
   window.addEventListener("resize", initRope);
 
+  // initialize once fonts/layout are settled so we don't flash a left-edge frame first
   initRope();
+  render();
+  requestAnimationFrame(() => { initRope(); render(); });
+  window.addEventListener("load", () => { initRope(); render(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { initRope(); render(); }).catch(() => {});
+
   let acc = 0, lastT = performance.now();
+  let raf = 0;
   function frame(now) {
     acc += Math.min((now - lastT) / 1000, 0.05);
     lastT = now;
     let n = 0;
     while (acc >= STEP && n < 8) { simulate(STEP); acc -= STEP; n++; }
     render();
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(frame);
 })();
 
 /* =====================================================
