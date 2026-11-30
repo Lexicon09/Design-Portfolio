@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- fonts load without blocking the page -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=Instrument+Serif:ital@1&family=Mrs+Saint+Delafield&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=Instrument+Serif:ital@1&family=Mrs+Saint+Delafield&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" /></noscript>
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/case-study.css" />
 </head>
@@ -22,7 +22,7 @@
   <!-- ================= HERO ================= -->
   <div class="hero">
     <span class="kicker">Personal project · Mobile app · Fintech</span>
-    <h1>Pflux<br /><em>Paying your bills, without the stress.</em></h1>
+    <h1>Pflux<br /><em>Everyday bills, paid in a few clear steps.</em></h1>
 
     <dl class="facts">
       <div><dt>Role</dt><dd>Designer (solo)</dd></div>
@@ -52,12 +52,15 @@
       <!-- 01 OVERVIEW -->
       <section class="part reveal" id="overview">
         <figure class="media clip" style="--r: 1.28 / 1;">
-          <video src="IMGs/pfluxvideo.mp4" poster="IMGs/Pflux.png" muted loop playsinline preload="none" aria-label="Pflux app walkthrough"></video>
+          <video poster="IMGs/pfluxvideo.webp" autoplay loop muted playsinline preload="auto" aria-label="Pflux app walkthrough">
+            <source src="IMGs/pfluxvideo.webm" type="video/webm" />
+            <source src="IMGs/pfluxvideo.mp4" type="video/mp4" />
+          </video>
         </figure>
         <span class="num">01</span>
         <h2>Overview</h2>
-        <p class="lead">Pflux is a bills payment app I designed on my own, as a personal project, to practise end-to-end product design for everyday money tasks.</p>
-        <p class="t">I designed Pflux on my own to practise building a complete mobile product, from the first idea to the final screens. It is a wallet-based app for paying everyday bills such as airtime, internet, TV and electricity, quickly and with confidence.</p>
+        <p class="lead">Pflux is a bills payment app for paying everyday money tasks — airtime, internet, TV and electricity — quickly and with confidence.</p>
+        <p class="t">A self-led product: I defined the core journeys, sketched the flow and designed each screen in Figma. It is wallet-based, so people fund it once and pay as they go.</p>
       </section>
 
       <!-- 02 THE IDEA -->
@@ -69,7 +72,7 @@
         <ul class="rules">
           <li><b>The problem</b><span>Many bill payment flows ask for the same details every time, and make it hard to tell whether a payment went through.</span></li>
           <li><b>The goal</b><span>A payment should be quick, clear and safe: few steps, no guessing, and proof that it worked.</span></li>
-          <li><b>My approach</b><span>A self-led project: I defined the core journeys, sketched the flow and designed each screen in Figma.</span></li>
+          <li><b>My approach</b><span>A self-led product: I defined the core journeys, sketched the flow and designed each screen.</span></li>
         </ul>
       </section>
 
@@ -82,15 +85,15 @@
         <div class="zig">
           <div class="zrow">
             <div class="zt"><span class="n">A</span><h3>Homepage</h3><p>Explore your Pflux dashboard to access essential services, manage your wallet, make payments, and track transactions, all from one convenient place.</p></div>
-            <figure class="media"><img src="IMGs/paying a bill-pflux.webp" alt="pay a bill" /></figure>
+            <figure class="media"><img src="IMGs/paying a bill-pflux.webp" alt="Dashboard showing bill payment options and wallet balance" /></figure>
           </div>
           <div class="zrow">
             <div class="zt"><span class="n">B</span><h3>Creating an account</h3><p>Creating an account on Pflux is quick and easy. Simply enter your full name, email address, phone number, and create a secure password. Confirm your password to complete registration and access your Pflux account.</p></div>
-            <figure class="media"><img src="IMGs/creating an account-pflux.webp" alt="create an account" /></figure>
+            <figure class="media"><img src="IMGs/creating an account-pflux.webp" alt="Account creation screen with name, email and password fields" /></figure>
           </div>
           <div class="zrow">
             <div class="zt"><span class="n">C</span><h3>Paying a bill</h3><p>Choose a service, pick a provider, enter the amount, then confirm and enter a payment PIN. Each step asks for one thing, and the confirmation sheet shows the product, amount and number before anything is charged.</p></div>
-            <figure class="media"><img src="IMGs/bill payment-pflux.webp" alt="bill" /></figure>
+            <figure class="media"><img src="IMGs/bill payment-pflux.webp" alt="Bill payment confirmation showing product, amount and number" /></figure>
           </div>
         </div>
       </section>
@@ -102,20 +105,20 @@
         <p class="lead">Pflux takes someone from sign-up to a confirmed payment in a few steps. They fund their wallet, pick a service, confirm and pay with a PIN.</p>
 
         <div class="ba">
-          <figure class="media"><img src="IMGs/final1-pflux.webp" alt="final" style="--r:4/5 border-radius 24px" /></figure>
-          <figure class="media"><img src="IMGs/final2-pflux.webp" alt="final" style="--r:4/5 border-radius 24px" /></figure>
+          <figure class="media"><img src="IMGs/final1-pflux.webp" alt="Final screen showing wallet balance and services" style="--r:4/5 border-radius 24px" /></figure>
+          <figure class="media"><img src="IMGs/final2-pflux.webp" alt="Service selection screen for bills and payments" style="--r:4/5 border-radius 24px" /></figure>
         </div>
         <div class="ba">
-          <figure class="media"><img src="IMGs/creating an account-pflux.webp" alt="final" style="--r:4/5 border-radius 24px" /></figure>
-          <figure class="media"><img src="IMGs/paying a bill-pflux.webp" alt="final" style="--r:4/5 border-radius 24px" /></figure>
+          <figure class="media"><img src="IMGs/creating an account-pflux.webp" alt="Account creation step with name and email fields" style="--r:4/5 border-radius 24px" /></figure>
+          <figure class="media"><img src="IMGs/paying a bill-pflux.webp" alt="Payment confirmation sheet before charging" style="--r:4/5 border-radius 24px" /></figure>
         </div>
         <div class="ba">
-          <figure class="media"><img src="IMGs/final3-pflux.webp" alt="final" style="--r:4/5 border-radius 24px" /></figure>
-          <figure class="media"><img src="IMGs/final4-pflux.webp" alt="final" style="--r:4/5 border-radius 24px" /></figure>
+          <figure class="media"><img src="IMGs/final3-pflux.webp" alt="Transaction history and tracking screen" style="--r:4/5 border-radius 24px" /></figure>
+          <figure class="media"><img src="IMGs/final4-pflux.webp" alt="Wallet funding screen with amount entry" style="--r:4/5 border-radius 24px" /></figure>
         </div>
         <div class="ba">
-          <figure class="media"><img src="IMGs/final5-pflux.webp" alt="final" style="--r:4/5 border-radius 24px" /></figure>
-           <figure class="media"><img src="IMGs/final6-pflux.webp" alt="final" style="--r:4/5 border-radius 24px" /></figure>
+          <figure class="media"><img src="IMGs/final5-pflux.webp" alt="Success screen confirming payment went through" style="--r:4/5 border-radius 24px" /></figure>
+           <figure class="media"><img src="IMGs/final6-pflux.webp" alt="Payment history with dates and status" style="--r:4/5 border-radius 24px" /></figure>
         </div>
       </section>
 
@@ -139,9 +142,9 @@
     <div class="next-in">
       <div>
         <small>Next project</small>
-        <h2>Cino Wallet</h2>
+        <h2>Defi Foundry</h2>
       </div>
-      <a class="go" href="case-cino.html">View case study <span aria-hidden="true">→</span></a>
+      <a class="go" href="case-defifoundry.html">View case study <span aria-hidden="true">→</span></a>
     </div>
   </aside>
 

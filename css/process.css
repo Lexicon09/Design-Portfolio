@@ -17,7 +17,7 @@ h2.sec {
 
 .steps { border-top: 1px solid var(--line); }
 .step { display: grid; grid-template-columns: 70px 1fr; gap: 20px; padding: 34px 0 36px; border-bottom: 1px solid var(--line); }
-.step .n { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 34px; line-height: 1; color: var(--accent); }
+.step .n { font-family: var(--head); font-style: italic; font-size: 34px; line-height: 1; color: var(--accent); }
 .step h3 { font-family: var(--head); font-weight: 500; font-size: 24px; letter-spacing: -0.04em; line-height: 1.15; }
 .step p { margin-top: 10px; max-width: 520px; font-size: 15.5px; line-height: 1.7; color: #6b6b66; }
 .step ul { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }

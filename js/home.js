@@ -1,6 +1,6 @@
 /* =====================================================
    LOADER SEQUENCE
-   writing ≈ 4.7s -> name lifts to the top -> home page animates in
+   name appears -> name lifts to the top -> home page animates in
    ===================================================== */
 const WRITE_DONE = 5000;
 
@@ -236,8 +236,8 @@ function startSequence() {
    ===================================================== */
 const EXPERIENCE = [
   { name: "BaseConnect",             role: " Lead Product Designer", years: "Dec 2025 — Jan 2026", c: "#141414" },
-  { name: "Cino",                    role: " Mobile App Designer",   years: "Nov 2025 — Apr 2026", c: "#f5c518", f: "#141414" },
-  { name: "StudyHub",                role: "Product Designer",       years: "May 2026 — July 2025", c: "#ee6c4d" },
+  { name: "Cino",                    role: " Mobile App Designer",   years: "Nov 2025 — Jan 2026", c: "#f5c518", f: "#141414" },
+  { name: "StudyHub",                role: "Product Designer",       years: "May 2025 — July 2026", c: "#ee6c4d" },
   { name: "AttendeeHRM",             role: "Product Designer",       years: "Sept 2025 — Oct 2025", c: "#4b3fd1" },
   { name: "Defi Foundry",            role: "UI/UX Designer",         years: "Aug 2025 - Sept 2025", c: "#2f5d50" },
   { name: "Afrimobile Technologies", role: "UI Designer",            years: "Mar 2025 — May 2025",  c: "#0f7b4a" }
@@ -248,10 +248,7 @@ const EXPERIENCE = [
   if (!host) return;
   host.innerHTML = EXPERIENCE.map((x, i) => `
     <div class="xp-row reveal" style="transition-delay:${i * 70}ms">
-      <span class="xp-co">
-        <span class="xp-logo" style="--c:${x.c};--f:${x.f || "#fff"}">${x.logo ? `<img src="${x.logo}" alt="" />` : x.name[0]}</span>
-        <span class="xp-name">${x.name}</span>
-      </span>
+      <span class="xp-name">${x.name}</span>
       <span class="xp-role">${x.role}</span>
       <span class="xp-yrs">${x.years}</span>
     </div>`).join("");
@@ -261,12 +258,12 @@ const EXPERIENCE = [
    TESTIMONIALS
    ===================================================== */
 const TESTIMONIALS = [
-  { q: "Samuel brought our vision to life. The result was clean, modern, and impressive. Highly recommended!", name: "Xedra",      role: "Developer, CINO",                   bg: "#f4efe2" },
-  { q: "Great attention to detail and a solid understanding of user experience. Loved working with him!",     name: "Arkitekton", role: "Founder, BaseConnect",              bg: "#d8ff5a" },
-  { q: "Our website looks more professional and engaging. Couldn't be happier with the results.",            name: "David O.",   role: "CEO, Defi Foundry",                 bg: "#cdbdff" },
-  { q: "He understood exactly what we needed and turned our ideas into a beautiful product.",                name: "Hallelujah", role: "BD, AttendeeHRM",                   bg: "#ffb36b" },
-  { q: "Samuel made the entire design process smooth and delivered beyond expectations.",                     name: "Demipercie", role: "CEO, OceanPieces",                  bg: "#ffffff" },
-  { q: "Creative, responsive, and professional. Samuel really understands good design.",                     name: "Bernard",    role: "Developer, Afrimobile Technologies", bg: "#a9cbff" }
+  { q: "I trust this wallet with my money. Recovery phrases and confirmations are explained plainly, never hidden in jargon.", name: "Xedra",      role: "Developer, CINO",                   bg: "#f4efe2" },
+  { q: "Wallet sign-in and payments are clear enough that I never second-guess a transaction. That’s the trust Web3 needs.", name: "Arkitekton", role: "Founder, BaseConnect",              bg: "#d8ff5a" },
+  { q: "The landing page earns trust immediately — plain words, proof up front, and nothing buried in the footer.", name: "David O.",   role: "CEO, Defi Foundry",                 bg: "#cdbdff" },
+  { q: "Pricing is honest and easy to understand. No hidden modules, no surprise costs — just a clear yearly saving shown up front.", name: "Hallelujah", role: "BD, AttendeeHRM",                   bg: "#ffb36b" },
+  { q: "The checkout feels safe and short. Large photos and clear specs gave me more confidence than any flashy decoration could.", name: "Demipercie", role: "CEO, OceanPieces",                  bg: "#ffffff" },
+  { q: "A bill payment app I can rely on. Fund once, pay as you go, with clear proof that every payment went through.", name: "Bernard",    role: "Developer, Afrimobile Technologies", bg: "#a9cbff" }
 ];
 
 (function notesBoard() {

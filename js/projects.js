@@ -1,25 +1,31 @@
 /* =====================================================
    YOUR PROJECTS: edit this single list for both Home & Work pages.
    title, desc, tags -> text on each card
-   video             -> optional looping clip (e.g. IMGs/cinovideo.mp4); wins over img
-   img               -> cover image (also used as the video poster)
+   video             -> base path without extension; serves .webm then .mp4
+   poster            -> .webp first-frame poster for that video
+   img               -> cover image for cards without a video
    href              -> the case study page the card opens
+   noLink            -> keep the card visible but disable its link (StudyHub)
    ===================================================== */
 const PROJECTS = [
   {
     title: "Cino Wallet",
-    desc: "A short line about the problem you solved and what you designed.",
-    video: "IMGs/cinovideo.mp4",
+    desc: "A self-custody wallet that makes CINO feel safe from the first transfer.",
+    video: "IMGs/cinovideo",
+    poster: "IMGs/cinovideo.webp",
     href: "case-cino.html",
     tags: ["Mobile App", "Web3"],
     kind: "phones",
     g: "linear-gradient(160deg,#4d8dff,#1f5fe0)",
     a: "#2f6cf0"
   },
+  /* ---- HIDDEN FOR NOW: BaseConnect (case study not finished yet) ----
+     To bring it back, uncomment this whole block. case-baseconnect.html
+     and IMGs/BaseConnect.webp are both kept in the project.
   {
     title: "BaseConnect",
-    desc: "A short line about the users, the constraints and the result.",
-    img: "IMGs/BaseConnect.png",
+    desc: "A Web3 hiring marketplace where clients post work, talent applies and payments stay visible.",
+    img: "IMGs/BaseConnect.webp",
     href: "case-baseconnect.html",
     tags: ["Web App", "Dashboard"],
     kind: "browser",
@@ -27,11 +33,12 @@ const PROJECTS = [
     a: "#1b1b1b",
     dark: true
   },
+  --------------------------------------------------------------- */
   {
     title: "AttendeeHRM",
-    desc: "A short line about the system, the flows and what changed.",
-    video: "IMGs/Attendeehrmvideo.mp4",
-    img: "IMGs/AttendeeHRM.png",
+    desc: "An HR site that turns buying questions into booked demos.",
+    video: "IMGs/Attendeehrmvideo2",
+    poster: "IMGs/Attendeehrmvideo2.webp",
     href: "case-attendeehrm.html",
     tags: ["Website Design", "Saas"],
     kind: "browser",
@@ -40,8 +47,9 @@ const PROJECTS = [
   },
   {
     title: "OceanPieces",
-    desc: "A live site you designed and built in code, in a sentence.",
-    video: "IMGs/Oceanvideo.mp4",
+    desc: "A watch store built to show the detail, earn trust and reach checkout.",
+    video: "IMGs/Oceanvideo",
+    poster: "IMGs/Oceanvideo.webp",
     href: "case-ocean.html",
     tags: ["Website Design", "E-commerce"],
     kind: "phones",
@@ -49,20 +57,10 @@ const PROJECTS = [
     a: "#7a5cf0"
   },
   {
-    title: "Defi Foundry",
-    desc: "A short line about the problem you solved and what you designed.",
-    img: "IMGs/Defi Foundry.png",
-    href: "case-defifoundry.html",
-    tags: ["Mobile App", "Fintech"],
-    kind: "phones",
-    g: "linear-gradient(160deg,#ff9ab0,#ff5d7e)",
-    a: "#ff5d7e"
-  },
-  {
     title: "Pflux",
-    desc: "A short line about the users, the constraints and the result.",
-    video: "IMGs/pfluxvideo.mp4",
-    img: "IMGs/Pflux.png",
+    desc: "Everyday bills, paid in a few clear steps.",
+    video: "IMGs/pfluxvideo",
+    poster: "IMGs/pfluxvideo.webp",
     href: "case-pflux.html",
     tags: ["Web App", "SaaS"],
     kind: "browser",
@@ -70,10 +68,22 @@ const PROJECTS = [
     a: "#1fb89a"
   },
   {
+    title: "Defi Foundry",
+    desc: "A landing page that explains Web3 in plain words and gives founders one clear next step.",
+    video: "IMGs/defivideo",
+    poster: "IMGs/defivideo.webp",
+    href: "case-defifoundry.html",
+    tags: ["Mobile App", "Fintech"],
+    kind: "phones",
+    g: "linear-gradient(160deg,#ff9ab0,#ff5d7e)",
+    a: "#ff5d7e"
+  },
+  {
     title: "StudyHub",
-    desc: "A short line about the system, the flows and what changed.",
-    img: "IMGs/StudyHub.png",
+    desc: "Lessons, materials and community in one place for a church learning group.",
+    img: "IMGs/StudyHub.webp",
     href: "case-studyhub.html",
+    noLink: true, // card stays in Work, but is not clickable; remove this line to restore the link
     tags: ["Mobile App", "Health"],
     kind: "phones",
     g: "linear-gradient(160deg,#ffd86b,#f5b50a)",
@@ -94,12 +104,18 @@ const PROJECTS = [
 
   host.innerHTML = list.map((p, i) => {
     const media = p.video
-      ? `<video src="${p.video}" ${p.img ? `poster="${p.img}"` : ""} muted loop playsinline preload="none" aria-label="${p.title}"></video>`
+      ? `<video poster="${p.poster}" muted loop playsinline preload="metadata" aria-label="${p.title}">
+          <source src="${p.video}.webm" type="video/webm" />
+          <source src="${p.video}.mp4" type="video/mp4" />
+        </video>`
       : p.img
       ? `<img src="${p.img}" alt="${p.title}" />`
       : p.kind === "browser" ? browser
       : `<div class="phones">${phone("")}${phone("main")}${phone("")}</div>`;
     const dark = p.dark ? "--ph:#161616;--bar:rgba(255,255,255,0.14);" : "";
+    const link = p.noLink
+      ? ""
+      : `<a class="case-link" href="${p.href || '#'}" aria-label="View ${p.title} case study"></a>`;
     return `
     <article class="case reveal" style="transition-delay:${(i % 2) * 120}ms">
       <div class="shot" style="--g:${p.g};--a:${p.a};${dark}">
@@ -111,7 +127,7 @@ const PROJECTS = [
         <ul class="tags">${p.tags.map((t) => `<li>${t.trim()}</li>`).join("")}</ul>
       </div>
       <p class="case-desc">${p.desc}</p>
-      <a class="case-link" href="${p.href || '#'}" aria-label="View ${p.title} case study"></a>
+      ${link}
     </article>`;
   }).join("");
 

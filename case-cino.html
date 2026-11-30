@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- fonts load without blocking the page -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=Instrument+Serif:ital@1&family=Mrs+Saint+Delafield&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=Instrument+Serif:ital@1&family=Mrs+Saint+Delafield&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" /></noscript>
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/case-study.css" />
@@ -23,9 +23,8 @@
   <!-- ================= HERO ================= -->
   <div class="hero">
     <span class="kicker">Case study · Mobile App · Web3</span>
-    <h1>Cino Wallet<br /><em>One wallet to hold, send, lend and trade CINO.</em></h1>
+    <h1>Cino Wallet<br /><em>A self-custody wallet built for CINO holders, not crypto experts.</em></h1>
 
-    <!-- EDIT: replace both # with the real store links -->
     <div class="stores">
       <a class="store" href="https://apps.apple.com/us/app/cino-wallet/id6762458880" target="_blank" rel="noopener" aria-label="Download Cino Wallet on the App Store">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2.100-1.100 2.800-2.300.9-1.300 1.300-2.600 1.300-2.700-.1 0-2.500-1-2.500-3.700zM14.200 5.800c.6-.8 1.100-1.800.9-2.900-.9 0-2 .6-2.700 1.400-.6.700-1.100 1.800-1 2.800 1 .1 2.100-.5 2.800-1.300z"/></svg>
@@ -37,7 +36,6 @@
       </a>
     </div>
 
-    <!-- EDIT: fill these four in -->
     <dl class="facts">
       <div><dt>Role</dt><dd>Mobile App Designer</dd></div>
       <div><dt>Timeline</dt><dd>Nov 2025 — Jan 2026</dd></div>
@@ -69,9 +67,11 @@
 
       <!-- 01 OVERVIEW -->
       <section class="part reveal" id="overview">
-        <!-- video in place of the old placeholder. Change --r to reshape the frame (e.g. 16 / 10 for wider). -->
         <figure class="media clip" style="--r: 1.28 / 1;">
-          <video src="IMGs/cinovideo.mp4" poster="IMGs/Cino.png" muted loop playsinline preload="none" aria-label="Cino Wallet app walkthrough"></video>
+          <video poster="IMGs/cinovideo.webp" autoplay loop muted playsinline preload="auto" aria-label="Cino Wallet app walkthrough">
+            <source src="IMGs/cinovideo.webm" type="video/webm" />
+            <source src="IMGs/cinovideo.mp4" type="video/mp4" />
+          </video>
         </figure>
         <span class="num">01</span>
         <h2>Overview</h2>
@@ -94,7 +94,7 @@
         </div>
 
         <figure class="media">
-          <img src="IMGs/problem-cino.webp" alt="describe it" style="--r:4/5 border-radius 24px" />        
+          <img src="IMGs/problem-cino.webp" alt="Earlier Cino Wallet screens reviewed during problem research" style="--r:4/5 border-radius 24px" />        
         </figure>
       </section>
 
@@ -129,8 +129,8 @@
           <h3>One product, two themes</h3>
           <p class="t">The wallet opens in a dark theme and offers a light theme from the side menu. Both share the same layout, spacing and gold accent, so switching changes the mood without moving anything.</p>
           <div class="ba">
-            <figure class="media"><img src="IMGs/darktheme-cino.webp" alt="darktheme for Cino Wallet" style="--r:4/5 border-radius 24px" /></figure>
-            <figure class="media"><img src="IMGs/lighttheme-cino.webp" alt="lighttheme for Cino Wallet" style="--r:4/5 border-radius 24px" /></figure>
+            <figure class="media"><img src="IMGs/darktheme-cino.webp" alt="Cino Wallet dark theme with gold accents" style="--r:4/5 border-radius 24px" /></figure>
+            <figure class="media"><img src="IMGs/lighttheme-cino.webp" alt="Cino Wallet light theme using the same layout and components" style="--r:4/5 border-radius 24px" /></figure>
           </div>
         </article>
 
@@ -148,9 +148,9 @@
           <h3>Earn and trade without leaving the app</h3>
           <p class="t">Lending and P2P sit beside Portfolio as their own tabs instead of being buried in menus. The lending pool opens with supply, availability and borrowed totals, then a simple deposit and withdraw panel. P2P lists sellers with their price, available amount and limits, so the next action is always one Buy button.</p>
           <div class="grid3">
-            <figure class="media"><img src="IMGs/p2pcino.webp" alt="p2p for Cino Wallet" style="--r:4/5 border-radius 24px" /></figure>
-            <figure class="media"><img src="IMGs/lending-cino.webp" alt="Lending for Cino Wallet" style="--r:4/5 border-radius 24px" /></figure>
-            <figure class="media"><img src="IMGs/community-cino.webp" alt="Community for Cino Wallet" style="--r:4/5 border-radius 24px" /></figure>
+            <figure class="media"><img src="IMGs/p2pcino.webp" alt="P2P listings with price, available amount and limits" style="--r:4/5 border-radius 24px" /></figure>
+            <figure class="media"><img src="IMGs/lending-cino.webp" alt="Lending pool with supply, availability and borrowed totals" style="--r:4/5 border-radius 24px" /></figure>
+            <figure class="media"><img src="IMGs/community-cino.webp" alt="Community tab for holders to stay connected" style="--r:4/5 border-radius 24px" /></figure>
           </div>
         </article>
       </section>
@@ -162,13 +162,13 @@
         <p class="lead">Cino Wallet brings holding, sending, earning and trading CINO into one app. New users are guided from a welcome screen to a working wallet, and returning users get a clear portfolio, one-tap actions and four tabs.</p>
 
         <div class="ba">
-          <figure class="media"><img src="IMGs/solution1-cino.webp" alt="solution for Cino Wallet" style="--r:4/5 border-radius 24px" /></figure>
-          <figure class="media"><img src="IMGs/solution2-cino.webp" alt="solution for Cino Wallet" style="--r:4/5 border-radius 24px" /></figure>
+          <figure class="media"><img src="IMGs/solution1-cino.webp" alt="Welcome screen guiding new users to a working wallet" style="--r:4/5 border-radius 24px" /></figure>
+          <figure class="media"><img src="IMGs/solution2-cino.webp" alt="Portfolio tab showing balances and one-tap actions" style="--r:4/5 border-radius 24px" /></figure>
         </div>
-        <figure class="media"><img src="IMGs/solution3-cino.webp" alt="solution for Cino Wallet" style="--r:4/5 border-radius 24px" /></figure>
+        <figure class="media"><img src="IMGs/solution3-cino.webp" alt="Confirmation screen showing recipient, amount and fee" style="--r:4/5 border-radius 24px" /></figure>
         <div class="ba">
-          <figure class="media"><img src="IMGs/solution4-cino.webp" alt="solution for Cino Wallet" style="--r:4/5 border-radius 24px" /></figure>
-          <figure class="media"><img src="IMGs/solution5-cino.webp" alt="solution for Cino Wallet" style="--r:4/5 border-radius 24px" /></figure>
+          <figure class="media"><img src="IMGs/solution4-cino.webp" alt="P2P listing with price, available amount and Buy button" style="--r:4/5 border-radius 24px" /></figure>
+          <figure class="media"><img src="IMGs/solution5-cino.webp" alt="Deposit and withdraw panel for the lending pool" style="--r:4/5 border-radius 24px" /></figure>
         </div>
       </section>
 
@@ -178,7 +178,6 @@
         <h2>Outcomes</h2>
         <p class="lead">What the project delivered: one complete wallet on a single design system.</p>
 
-        <!-- Add real usage numbers here later, such as downloads or retention -->
         <div class="stats">
           <div class="stat"><strong>4</strong><span>main tabs (Portfolio, Lending, P2P and Community), each one tap away</span></div>
           <div class="stat"><strong>2</strong><span>themes, dark and light, built from the same components</span></div>
@@ -205,13 +204,15 @@
   </div>
 
   <!-- ================= NEXT PROJECT ================= -->
+  <!-- BaseConnect is hidden while its case study is unfinished. To restore this
+       link, put back <h2>BaseConnect</h2> and href="case-baseconnect.html" below. -->
   <aside class="next">
     <div class="next-in">
       <div>
         <small>Next project</small>
-        <h2>BaseConnect</h2>
+        <h2>AttendeeHRM</h2>
       </div>
-      <a class="go" href="case-baseconnect.html">View case study <span aria-hidden="true">→</span></a>
+      <a class="go" href="case-attendeehrm.html">View case study <span aria-hidden="true">→</span></a>
     </div>
   </aside>
 

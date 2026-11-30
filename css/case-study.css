@@ -51,6 +51,13 @@
   scale: var(--zoom, 1.08);
 }
 
+/* Overview clips marked .fit show the whole frame: the box matches the clip's native ratio,
+   so contain fills it without cropping or letterboxing. */
+.media.fit video {
+  object-fit: contain;
+  scale: 1;
+}
+
 .case-video {
   display: block; width: 100%; height: auto;
   object-fit: contain;
@@ -171,7 +178,7 @@
 section.part { padding-bottom: 110px; scroll-margin-top: 96px; }
 section.part:last-child { padding-bottom: 40px; }
 
-.num { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 20px; color: var(--accent); }
+.num { font-family: var(--head); font-style: italic; font-size: 20px; color: var(--accent); }
 
 .part h2 {
   margin-top: 6px;
@@ -258,7 +265,7 @@ body.case-baseconnect .side .ph.filled img { position: static; width: 100%; heig
 .zig { margin-top: 40px; display: grid; gap: 50px; }
 .zrow { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
 .zrow:nth-child(even) .zt { order: 2; }
-.zt .n { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 22px; color: var(--accent); }
+.zt .n { font-family: var(--head); font-style: italic; font-size: 22px; color: var(--accent); }
 .zt h3 { margin-top: 6px; font-size: 22px; letter-spacing: -0.04em; }
 .zt p { margin-top: 10px; font-size: 15px; line-height: 1.65; color: #6b6b66; }
 .zrow .media { margin-top: 0 !important; }
@@ -300,7 +307,7 @@ body.case-baseconnect .screens { display: flex; flex-direction: column; gap: 40p
 .statement em { font-style: normal; color: var(--soft); }
 .rows { margin-top: 44px; border-top: 1px solid var(--line); }
 .row { display: grid; grid-template-columns: 56px 1fr 1.4fr; gap: 20px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); }
-.row .n { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 26px; color: var(--accent); }
+.row .n { font-family: var(--head); font-style: italic; font-size: 26px; color: var(--accent); }
 .row p { font-size: 15px; line-height: 1.65; color: #6b6b66; }
 
 .callouts { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
@@ -342,7 +349,7 @@ body.case-baseconnect .screens { display: flex; flex-direction: column; gap: 40p
 /* learnings */
 .learn { margin-top: 34px; display: grid; gap: 12px; }
 .learn li { list-style: none; display: grid; grid-template-columns: 36px 1fr; gap: 14px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; }
-.learn i { font-style: normal; font-family: "Instrument Serif", Georgia, serif; font-size: 26px; line-height: 1; color: var(--accent); }
+.learn i { font-style: normal; font-family: var(--head); font-size: 26px; line-height: 1; color: var(--accent); }
 .learn b { display: block; font-family: var(--head); font-weight: 500; font-size: 16px; letter-spacing: -0.02em; }
 .learn p { margin-top: 4px; font-size: 14.5px; line-height: 1.6; color: #6b6b66; }
 
@@ -362,7 +369,7 @@ body.case-baseconnect .screens { display: flex; flex-direction: column; gap: 40p
 /* ---------- AttendeeHRM blocks ---------- */
 .pagemap { margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: pm; }
 .pagemap li { list-style: none; counter-increment: pm; position: relative; padding: 38px 16px 18px; border: 1px solid var(--line); border-radius: 14px; font-family: var(--head); font-size: 15px; font-weight: 500; letter-spacing: -0.02em; background: #fff; }
-.pagemap li::before { content: counter(pm, decimal-leading-zero); position: absolute; top: 14px; left: 16px; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 17px; font-weight: 400; color: var(--accent); }
+.pagemap li::before { content: counter(pm, decimal-leading-zero); position: absolute; top: 14px; left: 16px; font-family: var(--head); font-style: italic; font-size: 17px; font-weight: 400; color: var(--accent); }
 .pagemap li small { display: block; margin-top: 4px; font-family: var(--body); font-size: 13px; font-weight: 400; color: #8a8a84; letter-spacing: 0; }
 
 .modules { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }

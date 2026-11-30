@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- fonts load without blocking the page -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" /></noscript>
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/case-study.css" />
 </head>
@@ -22,14 +22,12 @@
   <!-- ================= HERO ================= -->
   <div class="hero">
     <span class="kicker">Case study · E-commerce · Website</span>
-    <h1>Oceanpieces<br /><em>Buying a wristwatch online, made easy.</em></h1>
+    <h1>Oceanpieces<br /><em>A watch store built to show the detail, earn trust and reach checkout.</em></h1>
 
-    <!-- EDIT: put the live website link in href -->
     <div class="stores">
       <a class="live" href="https://www.oceanpieces.com.ng/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">↗</span></a>
     </div>
 
-    <!-- EDIT: fill these four in -->
     <dl class="facts">
       <div><dt>Role</dt><dd>Product Designer</dd></div>
       <div><dt>Type</dt><dd>E-commerce website</dd></div>
@@ -58,11 +56,13 @@
 
       <!-- 01 OVERVIEW -->
       <section class="part reveal" id="overview">
-        <!-- Overview video: IMGs/Ocean Video 2.mp4 (spaces written as %20) -->
-        <video class="case-video" src="IMGs/oceanvideo2.mp4" poster="IMGs/OceanPieces.png" muted loop playsinline preload="none" aria-label="Oceanpieces website walkthrough"></video>
+        <video class="case-video" poster="IMGs/oceanvideo2.webp" autoplay loop muted playsinline preload="auto" aria-label="Oceanpieces website walkthrough">
+          <source src="IMGs/oceanvideo2.webm" type="video/webm" />
+          <source src="IMGs/oceanvideo2.mp4" type="video/mp4" />
+        </video>
         <span class="num">01</span>
         <h2>Overview</h2>
-        <p class="lead">Oceanpieces sells wristwatches online. I designed browsing, product pages, cart and checkout so people can find a watch and buy it without friction.</p>
+        <p class="lead">Oceanpieces sells wristwatches online. The site covers browsing, product pages, cart and checkout so people can find a watch and buy it without friction.</p>
         <p class="t">A watch is a considered purchase, so shoppers want to see the details, trust the store and finish buying without hassle. The website is built around those three needs: clear product information, a calm and premium look, and a short route from cart to confirmation.</p>
       </section>
 
@@ -83,11 +83,11 @@
       <section class="part reveal" id="product">
         <span class="num">03</span>
         <h2>Product Page</h2>
-        <p class="lead">Everything a buyer needs, in one view.</p>
+        <p class="lead">The product page is built around one decision: is this the right watch?</p>
         <p class="t">The product page puts large photos first, then the price, key details and the buy button, so a shopper can decide without hunting through tabs.</p>
 
         <figure class="media">
-          <img src="IMGs/productpage-ocean.webp" alt="final" style="--r:4/5 border-radius 24px" />        
+          <img src="IMGs/productpage-ocean.webp" alt="Product page with large watch photos, specifications and add-to-cart button" style="--r:4/5 border-radius 24px" />        
         </figure>
 
         <ul class="callouts">
@@ -104,7 +104,7 @@
         <p class="t">The checkout page provides a clear breakdown of the order, including product details, subtotal, shipping fees, and total cost. Customers can select their preferred delivery location, view bank transfer details, and submit payment receipts to complete their purchase.</p>
 
         <figure class="media">
-          <img src="IMGs/checkout-ocean.webp" alt="final" style="--r:4/5 border-radius 24px" />        
+          <img src="IMGs/checkout-ocean.webp" alt="Checkout page with order breakdown, delivery options and bank transfer details" style="--r:4/5 border-radius 24px" />        
         </figure>
       </section>
 
@@ -115,7 +115,7 @@
         <p class="lead">The finished store: a calm, premium website that helps people choose a watch and buy it with ease.</p>
 
         <figure class="media">
-          <img src="IMGs/full page-ocean.webp" alt="final" style="--r:4/5 border-radius 24px" />        
+          <img src="IMGs/full page-ocean.webp" alt="Full store view from browsing through to confirmation" style="--r:4/5 border-radius 24px" />        
         </figure>
       </section>
 
@@ -125,7 +125,6 @@
         <h2>Results</h2>
         <p class="lead">Oceanpieces gives shoppers a clear route from browsing to buying.</p>
 
-        <!-- Add real numbers here later, such as orders or conversion -->
         <div class="figures">
           <div><strong>4</strong><span>short checkout steps, from cart to confirmation</span></div>
           <div><strong>3</strong><span>key product page features: photos, specifications and one clear buy action</span></div>
@@ -146,9 +145,9 @@
     <div class="next-in">
       <div>
         <small>Next project</small>
-        <h2>Defi Foundry</h2>
+        <h2>Pflux</h2>
       </div>
-      <a class="go" href="case-defifoundry.html">View case study <span aria-hidden="true">→</span></a>
+      <a class="go" href="case-pflux.html">View case study <span aria-hidden="true">→</span></a>
     </div>
   </aside>
 

@@ -235,3 +235,30 @@
   resize();
   requestAnimationFrame((t) => { lastT = t; loop(t); });
 })();
+
+/* counter animation for stats */
+(function countUp() {
+  const nums = document.querySelectorAll("strong[data-count]");
+  if (!nums.length) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const target = e.target;
+      const end = parseInt(target.dataset.count, 10);
+      const suffix = target.dataset.suffix || "";
+      const numericPart = target.textContent.replace(/\D/g, "");
+      const width = numericPart.length;
+      const startTime = performance.now();
+      const duration = 1200;
+      function tick(now) {
+        const p = Math.min(1, (now - startTime) / duration);
+        const val = Math.floor(p * end);
+        target.textContent = val.toString().padStart(width, "0") + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      obs.unobserve(target);
+    });
+  }, { threshold: 0.5 });
+  nums.forEach((n) => obs.observe(n));
+})();
