@@ -181,7 +181,12 @@ body.landed .who-sig { opacity: 1; }
 .menu { display: none; }
 
 @media (max-width: 760px) {
-  .topbar { grid-template-columns: 1fr auto; }
+  .topbar {
+    grid-template-columns: 1fr auto;
+    padding-left: max(5vw, env(safe-area-inset-left));
+    padding-right: max(5vw, env(safe-area-inset-right));
+    padding-top: max(0px, env(safe-area-inset-top));
+  }
   .topbar > .seg, .topbar > .tools { display: none; }
 
   .burger {
@@ -207,7 +212,7 @@ body.landed .who-sig { opacity: 1; }
     display: flex; flex-direction: column; gap: 6px;
     position: fixed; top: 66px; left: 0; right: 0;
     z-index: 49;
-    padding: 14px 5vw 24px;
+    padding: 14px max(5vw, env(safe-area-inset-right)) 24px max(5vw, env(safe-area-inset-left));
     background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
@@ -232,6 +237,6 @@ body.landed .who-sig { opacity: 1; }
 }
 
 @media (max-width: 600px) {
-  .who-sig { width: 150px; height: 60px; margin: -10px 0 0 -20px; }
+  .who-sig { width: auto; height: auto; margin: 0; }
   .seg a { padding: 8px 12px; }
 }

@@ -120,7 +120,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   line-height: 1.5;
   font-weight: 400;
   letter-spacing: -0.005em;
-  color: #1c1c1c;
+  color: var(--muted);
 }
 
 .hero .reach {
