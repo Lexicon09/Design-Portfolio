@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/projects.css" />
   <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/stats-section.css" />
 </head>
 <body class="loading">
 
@@ -39,18 +40,14 @@
       <g clip-path="url(#reveal)">
         <text x="400" y="230" text-anchor="middle">Samuel<tspan class="dot">.</tspan></text>
       </g>
-      <circle id="pen" cx="0" cy="170" r="5" />
-      <path id="underline" d="M150 265 C 300 285, 500 250, 650 268" />
+      <circle id="pen" cx="0" cy="170" r="6" />
     </svg>
   </div>
 
   <!-- ============ TOP BAR ============ -->
   <div class="topbar">
     <a class="who" href="#home" aria-label="Samuel">
-      <svg class="who-sig" id="whoSig" viewBox="0 0 800 320" aria-hidden="true">
-        <path class="who-line" d="M150 265 C 300 285, 500 250, 650 268" />
-        <text x="400" y="230" text-anchor="middle">Samuel<tspan class="dot">.</tspan></text>
-      </svg>
+      <span class="who-sig" id="whoSig">Samuel<i class="dot">.</i></span>
     </a>
 
     <nav class="seg rise" aria-label="Primary">
@@ -140,6 +137,9 @@
 
   </header>
 
+  <!-- ============ STATS ============ -->
+  <div data-stats-section></div>
+
   <!-- ============ WORK ============ -->
   <section class="work" id="projects">
     <svg class="work-lines" viewBox="0 0 1400 640" preserveAspectRatio="none" aria-hidden="true">
@@ -208,6 +208,7 @@
   </footer>
 
   <script src="js/projects.js"></script>
+  <script src="js/stats-section.js"></script>
   <script src="js/home.js"></script>
   <script src="js/main.js"></script>
 </body>

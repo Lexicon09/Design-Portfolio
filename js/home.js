@@ -44,7 +44,7 @@ function startSequence() {
   const fonts = document.fonts
     ? Promise.all([
         document.fonts.load('400 20px "Inter"'),
-        document.fonts.load('220px "Mrs Saint Delafield"'),
+        document.fonts.load('900 200px "Inter"'),
         document.fonts.ready
       ]).catch(() => {})
     : Promise.resolve();

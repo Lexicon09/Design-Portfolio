@@ -1,0 +1,17 @@
+/* =====================================================
+   Shared StatsSection component (About + Home)
+   ===================================================== */
+.stats-section.blk { padding-left: var(--gut); padding-right: var(--gut); }
+.stats-section .wrap { max-width: 1240px; margin: 0 auto; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats div { padding: 34px 28px 34px 0; }
+.stats div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.stats strong { display: block; font-family: var(--head); font-weight: 400; font-size: clamp(2.8rem, 5vw, 4.4rem); letter-spacing: -0.06em; line-height: 1; }
+.stats span { display: block; margin-top: 12px; font-size: 14px; color: #6b6b66; }
+
+@media (max-width: 760px) {
+  .stats { grid-template-columns: 1fr; }
+  .stats div, .stats div + div { padding: 24px 0; border-left: 0; }
+  .stats div + div { border-top: 1px solid var(--line); }
+}

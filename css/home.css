@@ -28,25 +28,30 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 
 .signature {
   position: relative;
-  width: min(90vw, 760px);
+  width: min(90vw, 760px); /* container boundary intentionally unchanged */
   height: auto;
   overflow: visible;
   transform-origin: center center;
+  will-change: transform;
   transition: transform 1.2s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 /* --lx / --ly / --ls are measured by script so the name lands exactly on the top-bar slot */
 #loader.lift .signature {
   transform: translate(var(--lx, 0px), var(--ly, 0px)) scale(var(--ls, 0.2));
+  backface-visibility: hidden;
 }
 
-#loader.lift #underline { stroke-width: 6; transition: stroke-width 1.2s ease; }
 #loader.lift .signature text { stroke-width: 3px; }
-.signature tspan.dot, .who-sig tspan.dot { fill: var(--accent); stroke: var(--accent); }
+.signature tspan.dot { fill: var(--accent); stroke: var(--accent); }
 
 .signature text {
-  font-family: "Mrs Saint Delafield", cursive;
-  font-size: 220px;
+  font-family: var(--head);
+  font-weight: bold;
+  font-size: clamp(120px, 14vw, 160px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
   fill: #f5f1e8;
   stroke: #f5f1e8;
   stroke-width: 1px;
@@ -63,6 +68,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 
 @keyframes write { from { width: 0; } to { width: 800px; } }
 
+/* pen/cursor scaled to match uppercase cap-height */
 #pen {
   fill: var(--accent);
   opacity: 0;
@@ -74,18 +80,6 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 
 @keyframes pen-move { from { transform: translateX(0); } to { transform: translateX(800px); } }
 @keyframes pen-fade { 0% { opacity: 0; } 5% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
-
-#underline {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 700;
-  stroke-dashoffset: 700;
-  animation: draw-line 1s ease-out 3.7s forwards;
-}
-
-@keyframes draw-line { to { stroke-dashoffset: 0; } }
 
 /* =====================================================
    HERO

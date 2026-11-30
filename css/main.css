@@ -16,33 +16,30 @@
 
 .who { display: block; justify-self: start; text-decoration: none; }
 
-/* same drawing as the loader, so the name can land on it exactly */
+/* same font as hero; uppercase bold compact wordmark */
 .who-sig {
   display: block;
-  width: 200px;
-  height: 80px;
-  margin: -13px 0 -1px -44px;
+  width: auto;
+  height: auto;
+  margin: 0; /* same margin as the resume (.pill) button */
   overflow: visible;
   opacity: 0;
+  font-family: var(--head);
+  font-weight: bold;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-align: left;
+  padding: 0;
+  border: 0;
+  box-sizing: content-box;
 }
 
 body.landed .who-sig { opacity: 1; }
 
-.who-line {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 6;
-  stroke-linecap: round;
-}
-
-.who-sig text {
-  font-family: "Mrs Saint Delafield", cursive;
-  font-size: 220px;
-  fill: var(--ink);
-  stroke: var(--ink);
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
+.who-sig .dot { font-style: normal; color: var(--accent); }
 
 .seg {
   display: flex; gap: 2px;

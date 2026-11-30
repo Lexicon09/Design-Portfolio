@@ -17,12 +17,7 @@
 .portrait { max-width: 340px; justify-self: end; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 5; background: linear-gradient(180deg, #c9cdd6, #9aa1ad); }
 .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; }
 
-/* stats */
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.stats div { padding: 34px 28px 34px 0; }
-.stats div + div { padding-left: 28px; border-left: 1px solid var(--line); }
-.stats strong { display: block; font-family: var(--head); font-weight: 400; font-size: clamp(2.8rem, 5vw, 4.4rem); letter-spacing: -0.06em; line-height: 1; }
-.stats span { display: block; margin-top: 12px; font-size: 14px; color: #6b6b66; }
+/* stats moved to shared css/stats-section.css */
 
 /* bio */
 .bio { padding-top: 110px; padding-bottom: 110px; }
@@ -83,9 +78,6 @@
 @media (max-width: 760px) {
   .intro { padding-top: 104px; padding-bottom: 60px; }
   .bio, .stack-sec, .reels, .play { padding-top: 80px; padding-bottom: 80px; }
-  .stats { grid-template-columns: 1fr; }
-  .stats div, .stats div + div { padding: 24px 0; border-left: 0; }
-  .stats div + div { border-top: 1px solid var(--line); }
   .tools-grid { grid-template-columns: 1fr; }
   .reel { width: 160px; height: 224px; margin-right: 4px; }
 }

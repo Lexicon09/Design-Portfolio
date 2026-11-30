@@ -14,16 +14,14 @@
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/process.css" />
+  <link rel="stylesheet" href="css/stats-section.css" />
   <link rel="stylesheet" href="css/about.css" />
 </head>
 <body class="landed">
 
   <div class="topbar">
     <a class="who" href="index.html" aria-label="Samuel">
-      <svg class="who-sig" id="whoSig" viewBox="0 0 800 320" aria-hidden="true">
-        <path class="who-line" d="M150 265 C 300 285, 500 250, 650 268" />
-        <text x="400" y="230" text-anchor="middle">Samuel<tspan class="dot">.</tspan></text>
-      </svg>
+      <span class="who-sig" id="whoSig">Samuel<i class="dot">.</i></span>
     </a>
 
     <nav class="seg" aria-label="Primary">
@@ -60,15 +58,7 @@
     </div>
   </section>
 
-  <section class="blk">
-    <div class="wrap">
-      <div class="stats reveal">
-        <div><strong data-count="10" data-suffix="+">10+</strong><span>Successful projects</span></div>
-        <div><strong data-count="2" data-suffix="+">02+</strong><span>Years of experience</span></div>
-        <div><strong data-count="98" data-suffix="%">98%</strong><span>Client satisfaction</span></div>
-      </div>
-    </div>
-  </section>
+  <div data-stats-section></div>
 
   <!-- ============ BIO ============ -->
   <section class="blk bio">
@@ -176,6 +166,7 @@
     </div>
   </footer>
 
+  <script src="js/stats-section.js"></script>
   <script src="js/about.js"></script>
   <script src="js/main.js"></script>
 </body>
