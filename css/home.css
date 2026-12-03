@@ -511,11 +511,15 @@ body.ready .d2 { transition-delay: 0.3s; }
 body.ready .d3 { transition-delay: 0.45s; }
 
 .seg.rise, .tools.rise { transform: translateY(-14px); }
-.badge.rise, .rope.rise { transform: none; transition: opacity 0.4s ease 0.05s; }
-/* The rope renderer owns .badge transform; no .rise translate on it. */
-.badge.rise { transform: none; }
+.rope.rise { transform: none; transition: opacity 0.4s ease 0.05s; }
+
+body.ready .badge.rise, .badge.rise {
+  transform: translate(calc(0.725 * 100vw - 131px), 153px);
+  transition: opacity 0.4s ease 0.05s;
+}
 
 @media (max-width: 960px) {
+  body.ready .badge.rise, .badge.rise { transform: translate(calc(50vw - 131px), 153px); }
   .hero {
     height: auto;
     min-height: 100vh;

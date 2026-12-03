@@ -240,3 +240,7 @@ body.landed .who-sig { opacity: 1; }
   .who-sig { width: auto; height: auto; margin: 0; }
   .seg a { padding: 8px 12px; }
 }
+
+html, body {
+  overflow-x: hidden;
+}

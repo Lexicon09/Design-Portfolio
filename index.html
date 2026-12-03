@@ -135,6 +135,16 @@
       </div>
      </div>
     </aside>
+    <script>
+      (function () {
+        var b = document.getElementById("badge");
+        var h = document.getElementById("home");
+        if (b && h) {
+          var x = h.clientWidth * (window.innerWidth <= 960 ? 0.5 : 0.725) - 131;
+          b.style.transform = "translate(" + x + "px, 153px)";
+        }
+      })();
+    </script>
 
   </header>
 
