@@ -173,6 +173,10 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   transform-origin: 0 0;
   will-change: transform;
 }
+/* start at right-side anchor (matches JS render() output) so no left-edge flash on first paint */
+.badge.rise {
+  transform: translate(calc(0.725 * 100vw - 131px), 153px);
+}
 
 .badge-in { transform-origin: 131px 12px; }
 
