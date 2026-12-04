@@ -7,23 +7,45 @@ const WRITE_DONE = 5000;
 function runSequence() {
   const loader = document.getElementById("loader");
   if (!loader) return;
-  setTimeout(() => {
-    const sig = loader.querySelector(".signature").getBoundingClientRect();
-    const slot = document.getElementById("whoSig").getBoundingClientRect();
-    loader.style.setProperty("--ls", (slot.width / sig.width).toFixed(4));
-    loader.style.setProperty("--lx", (slot.left + slot.width / 2 - (sig.left + sig.width / 2)).toFixed(1) + "px");
-    loader.style.setProperty("--ly", (slot.top + slot.height / 2 - (sig.top + sig.height / 2)).toFixed(1) + "px");
-    loader.classList.add("lift");
-    setTimeout(() => {
-      document.body.classList.add("landed");
-      loader.remove();
-      try { sessionStorage.setItem("splashSeen", "1"); } catch (e) {}
-    }, 1250);
-    setTimeout(() => {
-      document.body.classList.remove("loading");
-      document.body.classList.add("ready");
-    }, 600);
-  }, WRITE_DONE);
+  const fill = loader.querySelector("#loaderFill");
+  const text = loader.querySelector("#loaderText");
+  if (!fill || !text) return;
+
+  const start = performance.now();
+  const duration = 1600;
+  const texts = ["Loading.", "Loading..", "Loading..."];
+  let dotIdx = 0;
+
+  function tick(now) {
+    const elapsed = now - start;
+    const pct = Math.min(elapsed / duration, 1);
+    fill.style.width = `${pct * 100}%`;
+
+    // cycle Loading. / Loading.. / Loading... every ~400ms
+    const dotStep = Math.floor((elapsed / 400) % 3);
+    if (dotIdx !== dotStep) {
+      dotIdx = dotStep;
+      text.textContent = "Loading" + ".".repeat(dotIdx + 1);
+    }
+
+    if (pct < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      // pause briefly at 100%, then fade out
+      setTimeout(() => {
+        loader.style.transition = "opacity 0.4s ease";
+        loader.style.opacity = "0";
+        setTimeout(() => {
+          loader.remove();
+          document.body.classList.remove("loading");
+          document.body.classList.add("landed", "ready");
+          try { sessionStorage.setItem("splashSeen", "1"); } catch (e) {}
+        }, 400);
+      }, 150);
+    }
+  }
+
+  requestAnimationFrame(tick);
 }
 
 let sequenceStarted = false;
@@ -40,7 +62,6 @@ function startSequence() {
   runSequence();
 }
 
-/* SPLASH DISABLED — splash startup is bypassed; homepage is immediately visible.
 (function () {
   const fonts = document.fonts
     ? Promise.all([
@@ -52,7 +73,6 @@ function startSequence() {
   const limit = new Promise((resolve) => setTimeout(resolve, 2500));
   Promise.race([fonts, limit]).then(startSequence);
 })();
-*/
 
 /* =====================================================
    ID CARD · ROPE PHYSICS

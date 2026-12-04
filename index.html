@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Olujola Samuel | Portfolio</title>
 
-  <!-- SPLASH DISABLED — splash-once inline script retained but not run.
+  <!-- the splash plays once per visit: coming back from another page skips it (a refresh plays it again) -->
   <script>
     try {
       var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
@@ -14,7 +14,6 @@
       }
     } catch (e) {}
   </script>
-  -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,23 +27,15 @@
   <link rel="stylesheet" href="css/home.css" />
   <link rel="stylesheet" href="css/stats-section.css" />
 </head>
-<body class="landed ready">
+<body class="loading">
 
-  <!-- SPLASH DISABLED — original preloader retained; not rendered.
+  <!-- ============ LOADING SCREEN ============ -->
   <div id="loader" aria-label="Loading">
-    <svg class="signature" viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Samuel">
-      <defs>
-        <clipPath id="reveal">
-          <rect id="reveal-rect" x="0" y="-40" height="400" />
-        </clipPath>
-      </defs>
-      <g clip-path="url(#reveal)">
-        <text x="400" y="230" text-anchor="middle">Samuel<tspan class="dot">.</tspan></text>
-      </g>
-      <circle id="pen" cx="0" cy="170" r="6" />
-    </svg>
+    <div class="loaderBar">
+      <div id="loaderFill"></div>
+      <div class="loaderText" id="loaderText">Loading.</div>
+    </div>
   </div>
-  -->
 
   <!-- ============ TOP BAR ============ -->
   <div class="topbar">

@@ -1,12 +1,11 @@
-/* SPLASH DISABLED: body.loading { overflow: hidden; } */
-/* SPLASH DISABLED: .skip-splash #loader { display: none; } */
-/* SPLASH DISABLED: .skip-splash body.loading { overflow: auto; } */
+body.loading { overflow: hidden; }
+.skip-splash #loader { display: none; }
+.skip-splash body.loading { overflow: auto; }
 body.dragging, body.dragging * { cursor: grabbing !important; user-select: none; }
 
-/* SPLASH DISABLED — original loader CSS retained; no #loader is rendered.
-   =====================================================
-   LOADER  (name is written, then floats up to the top)
-   =====================================================
+/* =====================================================
+   LOADER  (retro progress-bar)
+   ===================================================== */
 #loader {
   position: fixed;
   inset: 0;
@@ -15,72 +14,52 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   justify-content: center;
   z-index: 9999;
   pointer-events: none;
+  background: #0b0b0f;
 }
 
-#loader::before {
-  content: "";
+.loaderBar {
+  width: min(360px, 82vw);
+  height: 50px;
+  border: 2px solid #f5f1e8;
+  background: #0b0b0f;
+  position: relative;
+  overflow: hidden;
+}
+
+#loaderFill {
   position: absolute;
   inset: 0;
-  background: #0b0b0f;
-  transition: opacity 0.9s ease 0.15s;
+  width: 0%;
+  background: #f5f1e8;
+  z-index: 1;
 }
 
-#loader.lift::before { opacity: 0; } */
-
-/* SPLASH DISABLED — original splash styling retained; no .signature is rendered.
-.signature {
-  position: relative;
-  width: min(90vw, 760px);
-  height: auto;
-  overflow: visible;
-  transform-origin: center center;
-  will-change: transform;
-  transition: transform 1.2s cubic-bezier(0.7, 0, 0.2, 1);
+.loaderText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  z-index: 2;
+  font-family: var(--mono, monospace);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #f5f1e8;
+  mix-blend-mode: difference;
 }
 
-#loader.lift .signature {
-  transform: translate(var(--lx, 0px), var(--ly, 0px)) scale(var(--ls, 0.2));
-  backface-visibility: hidden;
+.loaderText.dots::after {
+  content: ".";
+  animation: dots 1.2s steps(4) infinite;
 }
 
-#loader.lift .signature text { stroke-width: 3px; }
-.signature tspan.dot { fill: var(--accent); stroke: var(--accent); }
-
-.signature text {
-  font-family: var(--head);
-  font-weight: bold;
-  font-size: clamp(120px, 14vw, 160px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  fill: #f5f1e8;
-  stroke: #f5f1e8;
-  stroke-width: 1px;
-  stroke-linejoin: round;
-  transition: fill 0.7s ease, stroke 0.7s ease, stroke-width 1.2s ease;
+@keyframes dots {
+  0% { content: "."; }
+  33% { content: ".."; }
+  66% { content: "..."; }
+  100% { content: "."; }
 }
-
-#loader.lift .signature text { fill: var(--ink); stroke: var(--ink); }
-
-#reveal-rect {
-  width: 0;
-  animation: write 3.2s cubic-bezier(0.45, 0.05, 0.35, 1) 0.4s forwards;
-}
-
-@keyframes write { from { width: 0; } to { width: 800px; } }
-
-#pen {
-  fill: var(--accent);
-  opacity: 0;
-  filter: drop-shadow(0 0 8px var(--accent));
-  animation:
-    pen-move 3.2s cubic-bezier(0.45, 0.05, 0.35, 1) 0.4s forwards,
-    pen-fade 3.8s linear 0.4s forwards;
-}
-
-@keyframes pen-move { from { transform: translateX(0); } to { transform: translateX(800px); } }
-@keyframes pen-fade { 0% { opacity: 0; } 5% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
-*/
 
 /* =====================================================
    HERO
@@ -104,15 +83,15 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .hero h1 {
   max-width: 640px;
   font-family: var(--head);
-  font-size: clamp(1.9rem, 3.1vw, 2.7rem);
-  line-height: 1.08;
-  letter-spacing: -0.045em;
-  font-weight: 600;
+  font-size: clamp(2.1rem, 3.6vw, 3.3rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  font-weight: 400;
   color: #141414;
 }
 
 .hero h1 .l1 { display: block; }
-.hero h1 .l2 { color: #858585; font-weight: 600; }
+.hero h1 .l2 { color: #858585; }
 
 .hero .sub-text {
   margin-top: 28px;
@@ -121,7 +100,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   line-height: 1.5;
   font-weight: 400;
   letter-spacing: -0.005em;
-  color: var(--muted);
+  color: #1c1c1c;
 }
 
 .hero .reach {
@@ -173,10 +152,6 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   transform-origin: 0 0;
   will-change: transform;
 }
-/* start at right-side anchor (matches JS render() output) so no left-edge flash on first paint */
-.badge.rise {
-  transform: translate(calc(0.725 * 100vw - 131px), 153px);
-}
 
 .badge-in { transform-origin: 131px 12px; }
 
@@ -210,8 +185,6 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  position: relative;
-  transform: none; /* scene itself never shifts; only .badge (transform-origin 0 0) + .badge-in scale */
 }
 
 .card {
@@ -326,6 +299,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 }
 
 .info .places { margin-top: 5px; font-size: 11px; font-weight: 500; }
+
 .barcode { width: 64px; height: 18px; display: block; }
 
 .info .row {
@@ -351,12 +325,123 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 }
 
 /* =====================================================
+   WORK  (intro + case rows)
+   ===================================================== */
+.work {
+  position: relative;
+  background: #efefea;
+  padding: 120px 7.8vw 120px;
+}
+
+.work-lines {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 640px;
+  pointer-events: none;
+}
+
+.work-lines path { fill: none; stroke: rgba(0, 0, 0, 0.055); stroke-width: 1.2; }
+
+.work-top { position: relative; margin: 0 auto 48px; max-width: 1240px; }
+
+.btn-out {
+  height: 48px; padding: 0 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #141414;
+  border-radius: 999px;
+  color: #141414;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background 0.25s, color 0.25s;
+}
+
+.btn-out:hover { background: #141414; color: #fff; }
+
+.work-more { position: relative; display: flex; justify-content: center; margin-top: 56px; }
+
+.cases {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 44px 14px;
+  padding-bottom: 20px;
+}
+
+.cases .case {
+  position: relative;
+  display: flex; flex-direction: column;
+  translate: 0 var(--lift, 0px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cases .case:hover { --lift: -10px; }
+.case:hover .shot { box-shadow: 0 36px 60px -30px rgba(0, 0, 0, 0.4); }
+.case .shot .phones, .case .shot .browser { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.case:hover .shot .phones, .case:hover .shot .browser { transform: translateY(-8px) scale(1.02); }
+.case .shot > img,
+.case .shot > video { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.case:hover .shot > img,
+.case:hover .shot > video { transform: scale(1.04); }
+
+.shot {
+  position: relative;
+  aspect-ratio: 1.28;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--g);
+  display: flex; align-items: flex-end; justify-content: center;
+  transition: box-shadow 0.35s ease;
+}
+
+.shot > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.shot > video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  scale: var(--zoom, 1.08);
+}
+
+.case .go {
+  position: absolute; top: 16px; right: 16px;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #fff; color: #141414;
+  display: grid; place-items: center;
+  font-size: 17px;
+  opacity: 0; transform: scale(0.8);
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 2;
+}
+
+.case:hover .go { opacity: 1; transform: none; }
+
+.case-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 2px 0; }
+
+.case h3 {
+  font-family: var(--head);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li { font-size: 12px; font-weight: 500; padding: 5px 11px; border-radius: 999px; border: 1px solid #d3d3cc; color: #55554f; }
+
+.case-desc { padding: 8px 2px 0; font-size: 14px; line-height: 1.55; color: #77554f; max-width: 520px; }
+
+.case-link { position: absolute; inset: 0; z-index: 3; }
+
+/* =====================================================
    EXPERIENCE
    ===================================================== */
 .xp { background: #fff; padding: 120px 7.8vw 120px; }
 .xp-in { max-width: 1240px; margin: 0 auto; }
 
 .xp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; }
+
 .xp-head p { max-width: 300px; font-size: 14px; line-height: 1.55; color: #8a8a84; text-align: right; }
 
 .xp-row {
@@ -407,7 +492,9 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 }
 
 .voices-in { position: relative; max-width: 1240px; margin: 0 auto; }
+
 .voices-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 48px; }
+
 .voices-tools { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #8d8d88; }
 
 .tidy {
@@ -511,15 +598,10 @@ body.ready .d2 { transition-delay: 0.3s; }
 body.ready .d3 { transition-delay: 0.45s; }
 
 .seg.rise, .tools.rise { transform: translateY(-14px); }
-.rope.rise { transform: none; transition: opacity 0.4s ease 0.05s; }
 
-body.ready .badge.rise, .badge.rise {
-  transform: translate(calc(0.725 * 100vw - 131px), 153px);
-  transition: opacity 0.4s ease 0.05s;
-}
+.badge.rise, .rope.rise { transform: none; transition: opacity 1s ease 0.5s; }
 
 @media (max-width: 960px) {
-  body.ready .badge.rise, .badge.rise { transform: translate(calc(50vw - 131px), 153px); }
   .hero {
     height: auto;
     min-height: 100vh;
@@ -529,6 +611,15 @@ body.ready .badge.rise, .badge.rise {
   }
   .hero-copy { position: relative; left: auto; top: auto; }
   .hero h1 { font-size: clamp(2.2rem, 9vw, 3.6rem); }
+}
+
+@media (max-width: 900px) {
+  .topbar { padding: 0 5vw; }
+}
+
+@media (max-width: 760px) {
+  .who-sig { width: 150px; height: 60px; margin: -10px 0 0 -20px; }
+  .seg a { padding: 8px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
