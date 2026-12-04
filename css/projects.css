@@ -151,6 +151,6 @@
 
 @media (max-width: 900px) {
   .work { padding: 90px 5vw 80px; }
-  .cases { grid-template-columns: 1fr; gap: 34px; padding-bottom: 0; }
+  .cases { grid-template-columns: 1fr !important; gap: 34px; padding-bottom: 0; }
   .work-more { margin-top: 40px; }
 }

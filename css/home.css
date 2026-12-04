@@ -605,7 +605,7 @@ body.ready .d3 { transition-delay: 0.45s; }
   .hero {
     height: auto;
     min-height: 100vh;
-    padding: 680px 6vw 40vw;
+    padding: 580px 6vw 72px;
     display: flex;
     flex-direction: column;
   }
@@ -614,11 +614,20 @@ body.ready .d3 { transition-delay: 0.45s; }
 }
 
 @media (max-width: 900px) {
-  .topbar { padding: 0 5vw; }
+  .topbar {
+    padding: 0 5vw;
+    width: 100%;
+    box-sizing: border-box;
+  }
 }
 
 @media (max-width: 760px) {
-  .who-sig { width: 150px; height: 60px; margin: -10px 0 0 -20px; }
+  .who-sig {
+    width: 150px;
+    height: 60px;
+    margin: 0 auto;
+    text-align: center;
+  }
   .seg a { padding: 8px 12px; }
 }
 
