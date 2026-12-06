@@ -478,10 +478,12 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .xp-name { font-weight: 500; }
 .xp-yrs { color: #7c7c76; text-align: right; white-space: nowrap; }
 
-@media (max-width: 760px) {
-  .xp { padding: 90px 5vw 80px; }
+@media (max-width: 900px) {
   .xp-head { flex-direction: column; align-items: flex-start; }
   .xp-head p { text-align: left; }
+}
+
+@media (max-width: 760px) {
   .xp-row { grid-template-columns: 1fr auto; row-gap: 6px; }
   .xp-role { grid-column: 1; grid-row: 2; color: #6a6a64; }
   .xp-yrs { grid-column: 2; grid-row: 1; }
@@ -621,186 +623,17 @@ body.ready .d4 { transition-delay: 0.6s; }
   .hero h1 { font-size: clamp(2.2rem, 9vw, 3.6rem); }
 }
 
-@media (max-width: 900px) {
-  .topbar {
-    padding: 0 5vw;
-    width: 100%;
-    box-sizing: border-box;
-  }
-}
-
-@media (max-width: 760px) {
-  /* logo: sits at the left edge, in line with the page margin (it was centred inside a 150px box, which pushed it right) */
-  .who-sig {
-    width: auto;
-    height: auto;
-    margin: 0;
-    text-align: left;
-  }
-  .who { justify-self: start; }
-  .seg a { padding: 8px 12px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .card { transition-duration: 0.01s; }
 }
 
 /* =====================================================
-   BUTTONS · text roll on hover
-   On hover the label slides up and out while a copy of it slides in from below.
-   The arrow stays still, and the button lifts a little with a soft shadow.
-   Works on every button that script (js/home.js) wraps: .reach, .pill, .btn-out, .live
+   TYPOGRAPHY BALANCE & HEADER-TO-CONTENT SPACING
    ===================================================== */
-:is(.reach, .pill, .btn-out, .live) {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.35s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-:is(.reach, .pill, .btn-out, .live) .roll {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
-  vertical-align: middle;
-  font: inherit;
-  color: inherit;
-  letter-spacing: inherit;
-  height: 1.25em;
-  line-height: 1.25;      /* after the font shorthand, which would reset it */
-}
-
-/* both copies inherit the button's own font, size and colour (stops rules like ".pill span" restyling them) */
-:is(.reach, .pill, .btn-out, .live) .roll > span {
-  display: block;
-  font: inherit;
-  color: inherit;
-  letter-spacing: inherit;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* the second copy waits just below the button */
-:is(.reach, .pill, .btn-out, .live) .roll > span:last-child {
-  position: absolute;
-  left: 0; top: 0; width: 100%;
-  transform: translateY(110%);
-}
-
-:is(.reach, .pill, .btn-out, .live) .arr {
-  display: inline-block;
-  font: inherit;
-  color: inherit;
-}
-
-/* hover and keyboard focus. Only on devices that really hover, so phones never get a stuck state. */
-@media (hover: hover) {
-  :is(.reach, .pill, .btn-out, .live):hover .roll > span:first-child { transform: translateY(-110%); }
-  :is(.reach, .pill, .btn-out, .live):hover .roll > span:last-child  { transform: translateY(0); }
-
-  :is(.reach, .pill, .live):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.35);
-  }
-}
-
-:is(.reach, .pill, .btn-out, .live):focus-visible .roll > span:first-child { transform: translateY(-110%); }
-:is(.reach, .pill, .btn-out, .live):focus-visible .roll > span:last-child  { transform: translateY(0); }
-
-@media (prefers-reduced-motion: reduce) {
-  :is(.reach, .pill, .btn-out, .live) .roll > span { transition: none; }
-  :is(.reach, .pill, .live):hover { transform: none; }
-}
-
-/* =====================================================
-   TYPOGRAPHY BALANCE
-   Scale from big to small:  hero (≈3.3rem, 500)  >  closing call-to-action (≈3.3rem, 400)
-   >  section headers (≈2rem, 500)  >  project titles (22px, 500)  >  body (14 to 17px, 400)
-   ===================================================== */
-
-/* footer call-to-action: was up to 4.8rem, bigger than the hero. Now matches it. */
-.foot-title {
-  font-size: clamp(2rem, 3.8vw, 3.3rem);
-  line-height: 1.06;
-  letter-spacing: -0.04em;
-}
-
-/* the section headers sit closer to their content now */
 .work-top, .xp-head, .voices-head, .services-head { margin-bottom: 32px; }
 
-/* buttons: every button label matches the "Tidy up" button text (Roboto, 14px, weight 500) */
-:is(.reach, .pill, .btn-out, .live) {
-  font-family: var(--body) !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  letter-spacing: normal !important;
-  text-transform: none !important;
-}
-
-/* the rolled label and the arrow always take the button's own text style */
-:is(.reach, .pill, .btn-out, .live) :is(.roll, .roll > span, .arr) {
-  font-family: inherit !important;
-  font-size: inherit !important;
-  font-weight: inherit !important;
-  letter-spacing: inherit !important;
-}
-
-/* Resume button in the top bar: same size as the "Tidy up" button (40px tall, 20px side padding) */
-.topbar .tools .pill {
-  height: 40px;
-  padding: 0 20px;
-}
-
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .work-top, .xp-head, .voices-head, .services-head { margin-bottom: 28px; }
-}
-
-/* =====================================================
-   SOCIAL ICONS  (hero, under the Reach out button, and the footer)
-   ===================================================== */
-.socials, .foot-social {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 0;
-}
-
-.socials { margin: 22px 0 0 -8px; }   /* -8px lines the first icon up with the button edge */
-
-.socials a, .foot-social a {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 0;
-  padding: 0;
-  color: #6b6b66;
-  transition: color 0.25s ease, background 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.socials svg, .foot-social svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
-  display: block;
-}
-
-.socials a:hover, .foot-social a:hover,
-.socials a:focus-visible, .foot-social a:focus-visible {
-  color: #141414;
-  background: rgba(20, 20, 20, 0.07);
-  border: 0;
-}
-
-@media (hover: hover) {
-  .socials a:hover, .foot-social a:hover { transform: translateY(-2px); }
-}
-
-.socials a:focus-visible, .foot-social a:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .socials a, .foot-social a { transition: none; }
 }
 
 /* =====================================================
@@ -844,9 +677,8 @@ body.ready .d4 { transition-delay: 0.6s; }
   .svc-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 760px) {
-  .services { padding: 90px 5vw 80px; }
-  .services-head { flex-direction: column; align-items: flex-start; margin-bottom: 28px; }
+@media (max-width: 900px) {
+  .services-head { flex-direction: column; align-items: flex-start; }
   .services-head p { text-align: left; }
 }
 
@@ -858,26 +690,14 @@ body.ready .d4 { transition-delay: 0.6s; }
 
 /* =====================================================
    SECTION SPACING
-   One vertical rhythm for every section: --sec-y above and below, and the
-   same side margin. The header-to-content gap is 36px everywhere (28px on phones).
    ===================================================== */
-:root { --sec-y: 80px; --sec-x: 7.8vw; }
-
 .work, .xp, .services, .voices {
-  padding-top: var(--sec-y);
-  padding-bottom: var(--sec-y);
-  padding-left: var(--sec-x);
-  padding-right: var(--sec-x);
+  padding: var(--sec-y) var(--sec-x);
 }
-
-.foot { padding-top: var(--sec-y); }
 
 .work-more { margin-top: 40px; }
 .cases { padding-bottom: 0; }
 
-/* one breakpoint for all sections (they used to switch at 760px and 900px) */
 @media (max-width: 900px) {
-  :root { --sec-y: 60px; --sec-x: 5vw; }
-  .foot { padding-left: var(--sec-x); padding-right: var(--sec-x); }
   .work-more { margin-top: 32px; }
 }

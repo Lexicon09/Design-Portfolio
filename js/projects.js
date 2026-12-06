@@ -104,7 +104,7 @@ const PROJECTS = [
 
   host.innerHTML = list.map((p, i) => {
     const media = p.video
-      ? `<video poster="${p.poster}" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="${p.title}">
+      ? `<video poster="${p.poster}" muted loop playsinline webkit-playsinline preload="metadata" aria-label="${p.title}">
           <source src="${p.video}.webm" type="video/webm" />
           <source src="${p.video}.mp4" type="video/mp4" />
         </video>`
@@ -142,23 +142,24 @@ const PROJECTS = [
   });
 })();
 
-/* mobile autoplay: muted + playsinline + explicit play() on load and viewport entry.
-   Runs on page load AND after project cards are dynamically rendered. No hover needed. */
+/* play videos only while on screen (IntersectionObserver) */
 function initVideos(root) {
   const scope = root || document;
   const vids = Array.prototype.slice.call(scope.querySelectorAll("video"));
   if (!vids.length) return;
 
   vids.forEach((v) => {
-    v.setAttribute("autoplay", "");
+    if (v.dataset.vio) return;
+    v.dataset.vio = "1";
+    v.setAttribute("preload", "metadata");
     v.setAttribute("muted", "");
     v.setAttribute("loop", "");
     v.setAttribute("playsinline", "");
     v.setAttribute("webkit-playsinline", "");
     v.muted = true;
     v.defaultMuted = true;
+    v.loop = true;
     v.playsInline = true;
-    v.play().catch(() => {}); // immediate for above-the-fold videos
   });
 
   const vio = new IntersectionObserver((entries) => {

@@ -4,7 +4,7 @@
 .work {
   position: relative;
   background: #efefea;
-  padding: 120px 7.8vw 120px;
+  padding: var(--sec-y) var(--sec-x);
 }
 
 .work-lines {
@@ -16,47 +16,31 @@
 
 .work-lines path { fill: none; stroke: rgba(0, 0, 0, 0.055); stroke-width: 1.2; }
 
-.work-top { position: relative; margin: 0 auto 48px; max-width: 1240px; }
+.work-top { position: relative; margin: 0 auto 32px; max-width: 1240px; }
 
 .btn-out {
-  height: auto;
-  padding: 14px 28px;
+  height: 48px;
+  padding: 0 30px;
   display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(20, 20, 20, 0.14);
+  border: 1px solid #141414;
   border-radius: 999px;
   background: #fff;
   color: #141414;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+  transition: background 0.25s, color 0.25s;
 }
 
-.btn-out .btn-out-text {
-  display: inline-grid;
-  overflow: hidden;
-  line-height: 1.2;
-}
-.btn-out .btn-out-text > span {
-  display: block;
-}
-.btn-out:hover .btn-out-text > span:first-child {
-  transform: translateY(-100%);
-}
-.btn-out .btn-out-text > span:last-child {
-  transform: translateY(100%);
-}
-.btn-out:hover .btn-out-text > span:last-child {
-  transform: translateY(0);
+@media (hover: hover) {
+  .btn-out:hover {
+    background: #141414;
+    color: #fff;
+  }
 }
 
-.btn-out:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.14);
-}
-
-.work-more { position: relative; display: flex; justify-content: center; margin-top: 56px; }
+.work-more { position: relative; display: flex; justify-content: center; margin-top: 40px; }
 
 /* two tiles per row, edge to edge: big colour panels with the work inside, name + description underneath */
 .cases {
@@ -175,7 +159,8 @@
 .phone i:nth-child(odd) { width: 70%; }
 
 @media (max-width: 900px) {
-  .work { padding: 90px 5vw 80px; }
+  .work { padding: var(--sec-y) var(--sec-x); }
+  .work-top { margin-bottom: 28px; }
   .cases { grid-template-columns: 1fr !important; gap: 34px; padding-bottom: 0; }
-  .work-more { margin-top: 40px; }
+  .work-more { margin-top: 32px; }
 }

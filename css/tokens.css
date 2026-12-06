@@ -16,7 +16,9 @@
   --body: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;  /* subtext + everything else */
   --sans: var(--body);
   --mono: var(--body);
-  --gut: 7.8vw;
+  --gut: var(--sec-x);
+  --sec-y: 80px;
+  --sec-x: 7.8vw;
 }
 
 html {
@@ -41,8 +43,9 @@ html, body {
   transform: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   :root {
-    --gut: 5vw;
+    --sec-y: 60px;
+    --sec-x: 5vw;
   }
 }

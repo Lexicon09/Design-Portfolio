@@ -45,21 +45,22 @@ if (topbar) {
   els.forEach((el) => io.observe(el));
 })();
 
-/* mobile autoplay: muted + playsinline + explicit play() on load and viewport entry. No hover. */
+/* play videos only while on screen (IntersectionObserver) */
 (function lazyVideos() {
   const vids = Array.prototype.slice.call(document.querySelectorAll("video"));
   if (!vids.length) return;
 
   vids.forEach((v) => {
-    v.setAttribute("autoplay", "");
+    v.removeAttribute("autoplay");
+    v.setAttribute("preload", "metadata");
     v.setAttribute("muted", "");
     v.setAttribute("loop", "");
     v.setAttribute("playsinline", "");
     v.setAttribute("webkit-playsinline", "");
     v.muted = true;
     v.defaultMuted = true;
+    v.loop = true;
     v.playsInline = true;
-    v.play().catch(() => {}); // immediate for above-the-fold videos
   });
 
   const vio = new IntersectionObserver((entries) => {
@@ -73,7 +74,7 @@ if (topbar) {
         v.pause();
       }
     });
-  }, { threshold: 0.25 });
+  }, { threshold: 0.2 });
   vids.forEach((v) => vio.observe(v));
 })();
 

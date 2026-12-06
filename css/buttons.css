@@ -1,96 +1,82 @@
 /* =====================================================
-   BUTTONS - Shared pill-shaped buttons
+   BUTTONS · shared typography, sizing & text-roll hover
    ===================================================== */
 
-/* Primary buttons - black gradient with white text */
-.reach,
-.pill.dark,
-.btn-out-primary,
-.live {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: auto;
-  gap: 12px;
-  margin-top: 28px;
-  padding: 14px 28px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #2d2d30 0%, #111113 100%);
-  border: 1px solid #0d0d0f;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px -2px rgba(0, 0, 0, 0.25);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+/* Every button label matches the "Tidy up" button text (Roboto, 14px, weight 500) */
+:is(.reach, .pill, .btn-out, .live, .next a.go, .back) {
+  font-family: var(--body) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
-.hero .reach,
-.foot .reach {
-  margin-top: 28px;
+/* Resume button in the top bar: same size as the "Tidy up" button (40px tall, 20px side padding) */
+.topbar .tools .pill {
+  height: 40px;
+  padding: 0 20px;
 }
 
-.reach-text,
-.pill-text,
-.btn-out-text,
-.live-text,
-.case-link-text {
-  display: inline-grid;
+/* =====================================================
+   TEXT ROLL ON HOVER
+   On hover the label slides up and out while a copy slides in from below.
+   An arrow (→, ↗, ←) stays still, and the button lifts 2px with a soft shadow.
+   ===================================================== */
+:is(.reach, .pill, .btn-out, .live, .next a.go, .back) .roll {
+  position: relative;
+  display: inline-block;
   overflow: hidden;
-  line-height: 1.2;
+  white-space: nowrap;
+  vertical-align: middle;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  height: 1.25em;
+  line-height: 1.25;      /* after the font shorthand, which would reset it */
 }
 
-.reach-text > span,
-.pill-text > span,
-.btn-out-text > span,
-.live-text > span,
-.case-link-text > span {
+/* both copies and the arrow inherit the button's own font, size and colour */
+:is(.reach, .pill, .btn-out, .live, .next a.go, .back) :is(.roll, .roll > span, .arr) {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit;
+}
+
+:is(.reach, .pill, .btn-out, .live, .next a.go, .back) .roll > span {
   display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reach:hover .reach-text > span:first-child,
-.pill:hover .pill-text > span:first-child,
-.btn-out:hover .btn-out-text > span:first-child,
-.live:hover .live-text > span:first-child {
-  transform: translateY(-100%);
+/* the second copy waits just below the button */
+:is(.reach, .pill, .btn-out, .live, .next a.go, .back) .roll > span:last-child {
+  position: absolute;
+  left: 0; top: 0; width: 100%;
+  transform: translateY(110%);
 }
 
-.reach-text > span:last-child,
-.pill-text > span:last-child,
-.btn-out-text > span:last-child,
-.live-text > span:last-child {
-  transform: translateY(100%);
+:is(.reach, .pill, .btn-out, .live, .next a.go, .back) .arr {
+  display: inline-block;
 }
 
-.reach:hover .reach-text > span:last-child,
-.pill:hover .pill-text > span:last-child,
-.btn-out:hover .btn-out-text > span:last-child,
-.live:hover .live-text > span:last-child {
-  transform: translateY(0);
+/* hover and keyboard focus. Only on devices that really hover, so phones never get a stuck state. */
+@media (hover: hover) {
+  :is(.reach, .pill, .btn-out, .live, .next a.go, .back):hover .roll > span:first-child { transform: translateY(-110%); }
+  :is(.reach, .pill, .btn-out, .live, .next a.go, .back):hover .roll > span:last-child  { transform: translateY(0); }
+
+  :is(.reach, .pill, .btn-out, .live, .next a.go, .back):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.35);
+  }
 }
 
-.hero .reach:hover,
-.pill.dark:hover,
-.btn-out:hover,
-.live:hover {
-  transform: translateY(-2px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 28px -6px rgba(0, 0, 0, 0.38);
-  opacity: 1;
-}
+:is(.reach, .pill, .btn-out, .live, .next a.go, .back):focus-visible .roll > span:first-child { transform: translateY(-110%); }
+:is(.reach, .pill, .btn-out, .live, .next a.go, .back):focus-visible .roll > span:last-child  { transform: translateY(0); }
 
-.pill:hover:not(.dark) {
-  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.14);
-}
-
-/* Secondary buttons */
-.btn-out,
-.pill:not(.dark),
-.shot .go {
-  background: #fff;
-  color: #141414;
-}
-
-.btn-out:hover,
-.pill:hover:not(.dark) {
-  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.14);
+@media (prefers-reduced-motion: reduce) {
+  :is(.reach, .pill, .btn-out, .live, .next a.go, .back) .roll > span { transition: none; }
+  :is(.reach, .pill, .btn-out, .live, .next a.go, .back):hover { transform: none; }
 }

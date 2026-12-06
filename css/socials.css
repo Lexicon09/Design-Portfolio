@@ -1,0 +1,49 @@
+/* =====================================================
+   SOCIAL ICONS  (hero, under the Reach out button, and the footer)
+   ===================================================== */
+.socials, .foot-social {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+}
+
+.socials { margin: 22px 0 0 -8px; }   /* -8px lines the first icon up with the button edge */
+
+.socials a, .foot-social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  color: #6b6b66;
+  transition: color 0.25s ease, background 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.socials svg, .foot-social svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  display: block;
+}
+
+.socials a:hover, .foot-social a:hover,
+.socials a:focus-visible, .foot-social a:focus-visible {
+  color: #141414;
+  background: rgba(20, 20, 20, 0.07);
+  border: 0;
+}
+
+@media (hover: hover) {
+  .socials a:hover, .foot-social a:hover { transform: translateY(-2px); }
+}
+
+.socials a:focus-visible, .foot-social a:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .socials a, .foot-social a { transition: none; }
+}

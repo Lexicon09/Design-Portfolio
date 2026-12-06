@@ -2,33 +2,29 @@
    DESIGN PROCESS SECTION (shared by about & work)
    ===================================================== */
 .wrap { max-width: 1240px; margin: 0 auto; }
-section.blk { padding-left: var(--gut); padding-right: var(--gut); }
+section.blk { padding-left: var(--sec-x); padding-right: var(--sec-x); }
 
 h2.sec {
-  font-family: var(--head); font-weight: 400;
-  font-size: clamp(1.9rem, 3.1vw, 2.7rem);
-  line-height: 1.08; letter-spacing: -0.045em; color: #141414;
+  font-family: var(--head); font-weight: 500;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.15; letter-spacing: -0.035em; color: #141414;
 }
 
-.process { padding-top: 110px; padding-bottom: 120px; }
+.process { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
 .process-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 70px; align-items: start; }
 .process-head { position: sticky; top: 110px; }
-.process-head p { margin-top: 20px; max-width: 360px; font-size: 16px; line-height: 1.7; color: #6b6b66; }
+.process-head p { margin-top: 16px; max-width: 360px; font-size: 15px; line-height: 1.65; color: #6b6b66; }
 
 .steps { border-top: 1px solid var(--line); }
 .step { display: grid; grid-template-columns: 70px 1fr; gap: 20px; padding: 34px 0 36px; border-bottom: 1px solid var(--line); }
 .step .n { font-family: var(--head); font-style: italic; font-size: 34px; line-height: 1; color: var(--accent); }
-.step h3 { font-family: var(--head); font-weight: 500; font-size: 24px; letter-spacing: -0.04em; line-height: 1.15; }
+.step h3 { font-family: var(--head); font-weight: 500; font-size: 22px; letter-spacing: -0.035em; line-height: 1.15; }
 .step p { margin-top: 10px; max-width: 520px; font-size: 15.5px; line-height: 1.7; color: #6b6b66; }
 .step ul { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
 .step li { padding: 6px 13px; border-radius: 999px; border: 1px solid #d3d3cc; font-size: 12.5px; font-weight: 500; color: #55554f; }
 
-@media (max-width: 960px) {
-  .process-grid { grid-template-columns: 1fr; gap: 34px; }
+@media (max-width: 900px) {
+  .process-grid { grid-template-columns: 1fr; gap: 28px; }
   .process-head { position: static; }
-}
-
-@media (max-width: 760px) {
-  .process { padding-top: 80px; padding-bottom: 80px; }
   .step { grid-template-columns: 44px 1fr; }
 }
