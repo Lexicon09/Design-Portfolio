@@ -1,0 +1,96 @@
+/* =====================================================
+   BUTTONS - Shared pill-shaped buttons
+   ===================================================== */
+
+/* Primary buttons - black gradient with white text */
+.reach,
+.pill.dark,
+.btn-out-primary,
+.live {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2d2d30 0%, #111113 100%);
+  border: 1px solid #0d0d0f;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px -2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.hero .reach,
+.foot .reach {
+  margin-top: 28px;
+}
+
+.reach-text,
+.pill-text,
+.btn-out-text,
+.live-text,
+.case-link-text {
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.reach-text > span,
+.pill-text > span,
+.btn-out-text > span,
+.live-text > span,
+.case-link-text > span {
+  display: block;
+}
+
+.reach:hover .reach-text > span:first-child,
+.pill:hover .pill-text > span:first-child,
+.btn-out:hover .btn-out-text > span:first-child,
+.live:hover .live-text > span:first-child {
+  transform: translateY(-100%);
+}
+
+.reach-text > span:last-child,
+.pill-text > span:last-child,
+.btn-out-text > span:last-child,
+.live-text > span:last-child {
+  transform: translateY(100%);
+}
+
+.reach:hover .reach-text > span:last-child,
+.pill:hover .pill-text > span:last-child,
+.btn-out:hover .btn-out-text > span:last-child,
+.live:hover .live-text > span:last-child {
+  transform: translateY(0);
+}
+
+.hero .reach:hover,
+.pill.dark:hover,
+.btn-out:hover,
+.live:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 28px -6px rgba(0, 0, 0, 0.38);
+  opacity: 1;
+}
+
+.pill:hover:not(.dark) {
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.14);
+}
+
+/* Secondary buttons */
+.btn-out,
+.pill:not(.dark),
+.shot .go {
+  background: #fff;
+  color: #141414;
+}
+
+.btn-out:hover,
+.pill:hover:not(.dark) {
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.14);
+}

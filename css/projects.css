@@ -19,17 +19,42 @@
 .work-top { position: relative; margin: 0 auto 48px; max-width: 1240px; }
 
 .btn-out {
-  height: 48px; padding: 0 30px;
+  height: auto;
+  padding: 14px 28px;
   display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid #141414;
+  border: 1px solid rgba(20, 20, 20, 0.14);
   border-radius: 999px;
+  background: #fff;
   color: #141414;
-  text-decoration: none;
   font-size: 16px;
-  transition: background 0.25s, color 0.25s;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
 }
 
-.btn-out:hover { background: #141414; color: #fff; }
+.btn-out .btn-out-text {
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.2;
+}
+.btn-out .btn-out-text > span {
+  display: block;
+}
+.btn-out:hover .btn-out-text > span:first-child {
+  transform: translateY(-100%);
+}
+.btn-out .btn-out-text > span:last-child {
+  transform: translateY(100%);
+}
+.btn-out:hover .btn-out-text > span:last-child {
+  transform: translateY(0);
+}
+
+.btn-out:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.14);
+}
 
 .work-more { position: relative; display: flex; justify-content: center; margin-top: 56px; }
 

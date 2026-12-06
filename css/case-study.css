@@ -51,6 +51,12 @@
   scale: var(--zoom, 1.08);
 }
 
+.media.fit video {
+  object-fit: contain;
+  scale: 1;
+}
+
+
 /* Overview clips marked .fit show the whole frame: the box matches the clip's native ratio,
    so contain fills it without cropping or letterboxing. */
 .media.fit video {
@@ -135,8 +141,48 @@
 .store small { font-size: 11px; color: rgba(255,255,255,0.75); }
 .store b { font-family: var(--head); font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
 
-.live { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 28px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-size: 16px; transition: transform 0.25s, opacity 0.25s; }
-.live:hover { transform: translateY(-2px); opacity: 0.9; }
+.live {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2d2d30 0%, #111113 100%);
+  border: 1px solid #0d0d0f;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px -2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.live .live-text {
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.2;
+}
+.live .live-text > span {
+  display: block;
+}
+.live:hover .live-text > span:first-child {
+  transform: translateY(-100%);
+}
+.live .live-text > span:last-child {
+  transform: translateY(100%);
+}
+.live:hover .live-text > span:last-child {
+  transform: translateY(0);
+}
+
+.live:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 28px -6px rgba(0, 0, 0, 0.38);
+  opacity: 1;
+}
 
 .facts {
   margin-top: 44px;
