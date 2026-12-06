@@ -1,9 +1,9 @@
 /* Shared "StatsSection" component: rendered on both About and Home. */
 (function StatsSection() {
   const STATS = [
-    { count: 10, suffix: "+", label: "Successful projects", pad: 1 },
-    { count: 2,  suffix: "+", label: "Years of experience", pad: 2 },
-    { count: 98, suffix: "%", label: "Client satisfaction", pad: 1 }
+    { count: 10, suffix: "+", label: "Products designed", pad: 1 },
+    { count: 2,  suffix: "+", label: "Years designing", pad: 2 },
+    { count: 6,  suffix: "+", label: "Teams shipped with", pad: 1 }
   ];
 
   function escapeHTML(str) {
