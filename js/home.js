@@ -268,9 +268,9 @@ const EXPERIENCE = [
   { name: "BaseConnect",             role: " Lead Product Designer", years: "Dec 2025 — Jan 2026", c: "#141414" },
   { name: "Cino",                    role: " Mobile App Designer",   years: "Nov 2025 — Jan 2026", c: "#f5c518", f: "#141414" },
   { name: "StudyHub",                role: "Product Designer",       years: "May 2025 — July 2026", c: "#ee6c4d" },
-  { name: "AttendeeHRM",             role: "Product Designer",       years: "Sept 2025 — Oct 2025", c: "#4b3fd1" },
+  { name: "AttendeeHRM",             role: "Website Designer",       years: "Sept 2025 — Oct 2025", c: "#4b3fd1" },
   { name: "Defi Foundry",            role: "UI/UX Designer",         years: "Aug 2025 - Sept 2025", c: "#2f5d50" },
-  { name: "Afrimobile Technologies", role: "UI Designer",            years: "Mar 2025 — May 2025",  c: "#0f7b4a" }
+  { name: "Afrimobile Technologies", role: "Product Designer",            years: "Mar 2025 — May 2025",  c: "#0f7b4a" }
 ];
 
 (function buildExperience() {
@@ -288,12 +288,12 @@ const EXPERIENCE = [
    TESTIMONIALS
    ===================================================== */
 const TESTIMONIALS = [
-  { q: "I trust this wallet with my money. Recovery phrases and confirmations are explained plainly, never hidden in jargon.", name: "Xedra",      role: "Developer, CINO",                   bg: "#f4efe2" },
+  { q: "Rarely do you find someone who understands crypto mechanics this well and still keeps the interface simple enough for first-time users.", name: "Xedra",      role: "Developer, CINO",                   bg: "#f4efe2" },
   { q: "Wallet sign-in and payments are clear enough that I never second-guess a transaction. That’s the trust Web3 needs.", name: "Arkitekton", role: "Founder, BaseConnect",              bg: "#d8ff5a" },
-  { q: "The landing page earns trust immediately — plain words, proof up front, and nothing buried in the footer.", name: "David O.",   role: "CEO, Defi Foundry",                 bg: "#cdbdff" },
-  { q: "Pricing is honest and easy to understand. No hidden modules, no surprise costs — just a clear yearly saving shown up front.", name: "Hallelujah", role: "BD, AttendeeHRM",                   bg: "#ffb36b" },
-  { q: "The checkout feels safe and short. Large photos and clear specs gave me more confidence than any flashy decoration could.", name: "Demipercie", role: "CEO, OceanPieces",                  bg: "#ffffff" },
-  { q: "A bill payment app I can rely on. Fund once, pay as you go, with clear proof that every payment went through.", name: "Bernard",    role: "Developer, Afrimobile Technologies", bg: "#a9cbff" }
+  { q: "Clear, credible, and built to convert. Our landing page finally matches the quality of our tech.", name: "David O.",   role: "CEO, Defi Foundry",                 bg: "#cdbdff" },
+  { q: "Simplified our entire SaaS pricing structure. Enterprise buyers now see the annual value right away.", name: "Hallelujah", role: "BD, AttendeeHRM",                   bg: "#ffb36b" },
+  { q: "Rebuilt our entire store experience from scratch. Mobile conversions jumped within the first two weeks of going live.", name: "Demipercie", role: "CEO, OceanPieces",                  bg: "#ffffff" },
+  { q: "The handoff was spotless. Every edge case, loading state, and payment receipt was already thought through before we wrote a line of code.", name: "Bernard",    role: "Developer, Afrimobile Technologies", bg: "#a9cbff" }
 ];
 
 (function notesBoard() {

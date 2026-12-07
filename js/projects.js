@@ -40,7 +40,7 @@ const PROJECTS = [
     video: "IMGs/Attendeehrmvideo2",
     poster: "IMGs/Attendeehrmvideo2.webp",
     href: "case-attendeehrm.html",
-    tags: ["Website Design", "Saas"],
+    tags: ["Website Design", "SaaS"],
     kind: "browser",
     g: "linear-gradient(160deg,#ffb36b,#ff7a45)",
     a: "#ff7a45"
@@ -62,7 +62,7 @@ const PROJECTS = [
     video: "IMGs/pfluxvideo",
     poster: "IMGs/pfluxvideo.webp",
     href: "case-pflux.html",
-    tags: ["Web App", "SaaS"],
+    tags: ["Mobile App", "Fintech"],
     kind: "browser",
     g: "linear-gradient(160deg,#6fe0c5,#1fb89a)",
     a: "#1fb89a"
@@ -73,7 +73,7 @@ const PROJECTS = [
     video: "IMGs/defivideo",
     poster: "IMGs/defivideo.webp",
     href: "case-defifoundry.html",
-    tags: ["Mobile App", "Fintech"],
+    tags: ["Website Design", "Web3"],
     kind: "phones",
     g: "linear-gradient(160deg,#ff9ab0,#ff5d7e)",
     a: "#ff5d7e"
@@ -84,7 +84,7 @@ const PROJECTS = [
     img: "IMGs/StudyHub.webp",
     href: "case-studyhub.html",
     noLink: true, // card stays in Work, but is not clickable; remove this line to restore the link
-    tags: ["Mobile App", "Health"],
+    tags: ["Website App", "Edutech"],
     kind: "phones",
     g: "linear-gradient(160deg,#ffd86b,#f5b50a)",
     a: "#f5b50a"
