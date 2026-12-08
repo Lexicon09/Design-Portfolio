@@ -288,12 +288,12 @@ const EXPERIENCE = [
    TESTIMONIALS
    ===================================================== */
 const TESTIMONIALS = [
-  { q: "Rarely do you find someone who understands crypto mechanics this well and still keeps the interface simple enough for first-time users.", name: "Xedra",      role: "Developer, CINO",                   bg: "#f4efe2" },
-  { q: "Wallet sign-in and payments are clear enough that I never second-guess a transaction. That’s the trust Web3 needs.", name: "Arkitekton", role: "Founder, BaseConnect",              bg: "#d8ff5a" },
   { q: "Clear, credible, and built to convert. Our landing page finally matches the quality of our tech.", name: "David O.",   role: "CEO, Defi Foundry",                 bg: "#cdbdff" },
   { q: "Simplified our entire SaaS pricing structure. Enterprise buyers now see the annual value right away.", name: "Hallelujah", role: "BD, AttendeeHRM",                   bg: "#ffb36b" },
   { q: "Rebuilt our entire store experience from scratch. Mobile conversions jumped within the first two weeks of going live.", name: "Demipercie", role: "CEO, OceanPieces",                  bg: "#ffffff" },
-  { q: "The handoff was spotless. Every edge case, loading state, and payment receipt was already thought through before we wrote a line of code.", name: "Bernard",    role: "Developer, Afrimobile Technologies", bg: "#a9cbff" }
+  { q: "Wallet sign-in and payments are clear enough that I never second-guess a transaction. That’s the trust Web3 needs.", name: "Arkitekton", role: "Founder, BaseConnect",              bg: "#d8ff5a" },
+  { q: "The handoff was spotless. Every edge case, loading state, and payment receipt was already thought through before we wrote a line of code.", name: "Bernard",    role: "Developer, Afrimobile Technologies", bg: "#a9cbff" },
+  { q: "Rarely do you find someone who understands crypto mechanics this well and still keeps the interface simple enough for first-time users.", name: "Xedra",      role: "Developer, CINO",                   bg: "#f4efe2" },
 ];
 
 (function notesBoard() {

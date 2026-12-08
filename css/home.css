@@ -15,6 +15,12 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   z-index: 9999;
   pointer-events: none;
   background: #0b0b0f;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+
+#loader.done {
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
 
 .loaderBar {

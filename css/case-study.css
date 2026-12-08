@@ -43,7 +43,7 @@
 }
 
 .media.clip { overflow: hidden; border-radius: 14px; }
-.media video {
+.media video, .case-video {
   display: block; width: 100%;
   aspect-ratio: var(--r, 16 / 10);
   object-fit: cover;
