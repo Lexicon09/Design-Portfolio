@@ -46,6 +46,16 @@ const PROJECTS = [
     a: "#ff7a45"
   },
   {
+    title: "StudyHub",
+    desc: "Lessons, materials and community in one place for a church learning group.",
+    img: "IMGs/StudyHub.webp",
+    href: "https://studyhub-jet-eight.vercel.app/",
+    tags: ["Website App", "Edutech"],
+    kind: "phones",
+    g: "linear-gradient(160deg,#ffd86b,#f5b50a)",
+    a: "#f5b50a"
+  },
+  {
     title: "OceanPieces",
     desc: "A watch store built to show the detail, earn trust and reach checkout.",
     video: "IMGs/Oceanvideo",
@@ -77,17 +87,6 @@ const PROJECTS = [
     kind: "phones",
     g: "linear-gradient(160deg,#ff9ab0,#ff5d7e)",
     a: "#ff5d7e"
-  },
-  {
-    title: "StudyHub",
-    desc: "Lessons, materials and community in one place for a church learning group.",
-    img: "IMGs/StudyHub.webp",
-    href: "case-studyhub.html",
-    noLink: true, // card stays in Work, but is not clickable; remove this line to restore the link
-    tags: ["Website App", "Edutech"],
-    kind: "phones",
-    g: "linear-gradient(160deg,#ffd86b,#f5b50a)",
-    a: "#f5b50a"
   }
 ];
 
@@ -113,9 +112,12 @@ const PROJECTS = [
       : p.kind === "browser" ? browser
       : `<div class="phones">${phone("")}${phone("main")}${phone("")}</div>`;
     const dark = p.dark ? "--ph:#161616;--bar:rgba(255,255,255,0.14);" : "";
+    const isExternal = /^https?:\/\//i.test(p.href || "");
+    const targetAttrs = isExternal ? ' target="_blank" rel="noopener"' : "";
+    const linkLabel = isExternal ? `Visit ${p.title}` : `View ${p.title} case study`;
     const link = p.noLink
       ? ""
-      : `<a class="case-link" href="${p.href || '#'}" aria-label="View ${p.title} case study"></a>`;
+      : `<a class="case-link" href="${p.href || '#'}"${targetAttrs} aria-label="${linkLabel}"></a>`;
     return `
     <article class="case reveal" style="transition-delay:${(i % 2) * 120}ms">
       <div class="shot" style="--g:${p.g};--a:${p.a};${dark}">
