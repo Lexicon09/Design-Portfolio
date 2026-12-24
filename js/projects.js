@@ -35,6 +35,16 @@ const PROJECTS = [
   },
   --------------------------------------------------------------- */
   {
+    title: "StudyHub",
+    desc: "An all-in-one academic companion platform for tracking courses, watching distraction-free lectures, and managing CGPA.",
+    img: "IMGs/StudyHub.webp",
+    href: "case-studyhub.html",
+    tags: ["Web App", "Edutech"],
+    kind: "phones",
+    g: "linear-gradient(160deg,#ffd86b,#f5b50a)",
+    a: "#f5b50a"
+  },
+  {
     title: "AttendeeHRM",
     desc: "An HR site that turns buying questions into booked demos.",
     video: "IMGs/Attendeehrmvideo2",
@@ -44,16 +54,6 @@ const PROJECTS = [
     kind: "browser",
     g: "linear-gradient(160deg,#ffb36b,#ff7a45)",
     a: "#ff7a45"
-  },
-  {
-    title: "StudyHub",
-    desc: "Lessons, materials and community in one place for a church learning group.",
-    img: "IMGs/StudyHub.webp",
-    href: "https://studyhub-jet-eight.vercel.app/",
-    tags: ["Website App", "Edutech"],
-    kind: "phones",
-    g: "linear-gradient(160deg,#ffd86b,#f5b50a)",
-    a: "#f5b50a"
   },
   {
     title: "OceanPieces",

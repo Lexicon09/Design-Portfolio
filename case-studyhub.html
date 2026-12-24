@@ -16,43 +16,42 @@
   <link rel="stylesheet" href="css/case-study.css" />
   <link rel="stylesheet" href="css/buttons.css" />
 </head>
-
-<body>
+<body style="--brand: #f5b50a; --stage-from: #ffd86b; --media-fit: contain;">
 
   <header class="topbar" id="topbar">
-    <a class="logo" href="index.html" aria-label="Samuel, home">Samuel<i>.</i></a>
     <a class="back" href="work.html"><span aria-hidden="true">←</span> All work</a>
   </header>
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="kicker">Case study · Learning app · Community project</span>
-    <h1>StudyHub<br /><em>Learning, together, in one place.</em></h1>
+    <span class="kicker">Case study · Web App · Edutech</span>
+    <h1>StudyHub<br /><em>An all-in-one academic companion platform helping students track courses, watch distraction-free lectures, practice past questions, and manage their CGPA in one calm workspace.</em></h1>
+
+    <div class="stores">
+      <a class="live" href="https://studyhub.rcffuta.com/" target="_blank" rel="noopener" style="margin-top: 0;">Visit Live Site <span aria-hidden="true">↗</span></a>
+    </div>
 
     <dl class="facts">
-      <div><dt>Role</dt><dd>Product Designer</dd></div>
-      <div><dt>For</dt><dd>My church community</dd></div>
-      <div><dt>Platform</dt><dd>Mobile app</dd></div>
-      <div><dt>Tools</dt><dd>Figma</dd></div>
+      <div><dt>Role</dt><dd>Product Designer &amp; Design Engineer</dd></div>
+      <div><dt>Organization</dt><dd>RCF FUTA</dd></div>
+      <div><dt>Stack</dt><dd>HTML/CSS/JS, Supabase, Resend</dd></div>
+      <div><dt>Scope</dt><dd>Full-Stack Build &amp; Production Launch</dd></div>
     </dl>
-
-    <figure class="media">
-      <div class="ph"><b>Hero image</b>App home screen on a phone or laptop · 2100 × 900 px</div>
-    </figure>
   </div>
 
   <!-- ================= BODY ================= -->
   <div class="layout">
 
+    <!-- sticky side menu: the dot turns orange for the section you are reading -->
     <aside class="toc" aria-label="On this page">
       <p>On this page</p>
       <ul id="toc">
         <li><a href="#overview">Overview</a></li>
-        <li><a href="#students">The Students</a></li>
-        <li><a href="#features">Core Features</a></li>
-        <li><a href="#design">Design Approach</a></li>
-        <li><a href="#screens">Key Screens</a></li>
-        <li><a href="#impact">Impact</a></li>
+        <li><a href="#problem">The Problem</a></li>
+        <li><a href="#decisions">Design Decisions</a></li>
+        <li><a href="#solution">The Solution</a></li>
+        <li><a href="#outcomes">Outcomes</a></li>
+        <li><a href="#learnings">Learnings</a></li>
       </ul>
       <div class="bar"><span id="progress"></span></div>
     </aside>
@@ -61,98 +60,241 @@
 
       <!-- 01 OVERVIEW -->
       <section class="part reveal" id="overview">
+        <figure class="media fit">
+          <img src="IMGs/StudyHub.webp" alt="StudyHub platform cover preview across desktop and mobile" width="3200" height="2500" fetchpriority="high" />
+        </figure>
         <span class="num">01</span>
         <h2>Overview</h2>
-        <p class="lead">StudyHub is a learning app built for a church community. Students can watch video tutorials, access course materials and join communities, all in one place.</p>
-        <p class="t">Students often learn from scattered links, chat groups and files. StudyHub gathers them: tutorials to watch, materials to read and communities to join, so a student always knows where to go next.</p>
-        <figure class="media">
-          <div class="ph"><b>App overview</b>Home, lesson and community screens side by side · 1600 × 1000 px</div>
-        </figure>
+        <p class="lead">Students at FUTA were bouncing between fragmented tools to survive a semester—WhatsApp groups for PDFs, YouTube for lecture videos, spreadsheets for CGPA calculations, and scattered links for past questions.</p>
+        <p class="t">StudyHub brings every core academic workflow into a single, minimalist web platform designed to lower cognitive load and keep students focused. I designed, engineered, and launched the product end-to-end from scratch for RCF FUTA (<a href="https://studyhub.rcffuta.com/" target="_blank" rel="noopener" style="color: inherit;">studyhub.rcffuta.com</a>), handling product design, front-end engineering, backend integration, and production rollout across mobile and desktop.</p>
       </section>
 
-      <!-- 02 THE STUDENTS -->
-      <section class="part reveal" id="students">
+      <!-- 02 THE PROBLEM -->
+      <section class="part reveal" id="problem">
         <span class="num">02</span>
-        <h2>The Students</h2>
-        <p class="lead">StudyHub serves students who want to learn in their own time and still feel part of a group.</p>
+        <h2>The Problem</h2>
+        <p class="lead">Students were juggling fragmented tools—WhatsApp PDFs, YouTube lectures, spreadsheets for CGPA, and scattered past questions—while distracting external links made focused studying harder.</p>
+
+        <div class="cards">
+          <div class="card"><span class="n">1</span><h3>Fragmented tools</h3><p>PDFs lived in WhatsApp groups, CGPA calculations in spreadsheets, and past questions across scattered links.</p></div>
+          <div class="card"><span class="n">2</span><h3>Distracting external links</h3><p>Embedded lecture videos often link straight back to YouTube via titles, badges, and branding—pulling students out of study mode.</p></div>
+          <div class="card"><span class="n">3</span><h3>Noisy study environments</h3><p>Generic academic sites often suffer from visual clutter, harsh contrast, and jarring theme switches that break concentration during long study sessions.</p></div>
+        </div>
+
+        <div class="showcase-card" style="margin-top: 32px;">
+          <figure class="media fit">
+            <img src="case-study-shots/studyhub-library-dark.webp" alt="StudyHub digital library consolidating scattered study PDFs and past questions into one searchable workspace" width="2880" height="1800" loading="lazy" />
+            <figcaption>Consolidating 317+ scattered WhatsApp PDFs and past questions into one calm, searchable library</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 03 DESIGN DECISIONS -->
+      <section class="part reveal" id="decisions">
+        <span class="num">03</span>
+        <h2>Design Decisions</h2>
+        <p class="lead">Built around calm, high-contrast light and dark modes, minimal active states with low visual noise, mobile-first ergonomics, and keeping students inside the app during lectures.</p>
+
+        <div class="pull">
+          <q>“A study platform shouldn't compete for a student's attention—it should remove friction, protect focus, and stay out of the way.”</q>
+          <small>The principle behind every surface</small>
+        </div>
 
         <ul class="rules">
-          <li><b>Who they are</b><span>Students in the church community, often on their phones, fitting study around school and work.</span></li>
-          <li><b>What was missing</b><span>Videos, notes and conversations lived in different places, so finding the right thing took longer than learning it.</span></li>
-          <li><b>My approach</b><span>Starting with the three things students need most — watch, read, talk — and designing one clear path to each.</span></li>
+          <li><b>High-contrast light &amp; dark modes</b><span>Automatic device-theme detection and a unified theme system so switching modes feels effortless without shifting layout.</span></li>
+          <li><b>Minimal active states</b><span>Designed with subtle active states and zero visual clutter across navigation, keeping focus on course content and materials.</span></li>
+          <li><b>Mobile-first ergonomics</b><span>Sticky top navigation and smooth accordion transitions so long academic lists are effortless on phones.</span></li>
+          <li><b>Stay inside the app</b><span>Guardrails around embedded lectures keep students focused on learning instead of drifting into external rabbit holes.</span></li>
         </ul>
       </section>
 
-      <!-- 03 CORE FEATURES -->
-      <section class="part reveal" id="features">
-        <span class="num">03</span>
-        <h2>Core Features</h2>
-        <p class="lead">Three things the app had to do well: teach, give students what they need to study, and keep them connected.</p>
-
-        <div class="zig">
-          <div class="zrow">
-            <div class="zt"><span class="n">A</span><h3>Video tutorials</h3><p>Lessons are grouped by course with progress shown, so a student can come back and continue where they stopped.</p></div>
-            <figure class="media"><div class="ph"><b>Video lessons</b>Courses grouped with progress shown, so students can continue where they stopped · 1200 × 900</div></figure>
-          </div>
-          <div class="zrow">
-            <div class="zt"><span class="n">B</span><h3>Course materials</h3><p>Notes, documents and assignments sit with the course they belong to, so everything for a lesson is in one place.</p></div>
-            <figure class="media"><div class="ph"><b>Course materials</b>Notes, documents and assignments with each course · 1200 × 900</div></figure>
-          </div>
-          <div class="zrow">
-            <div class="zt"><span class="n">C</span><h3>Communities</h3><p>Students can find and join groups for a course or topic, ask questions and learn from each other.</p></div>
-            <figure class="media"><div class="ph"><b>Communities</b>Course and topic groups where students ask questions · 1200 × 900</div></figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- 04 DESIGN APPROACH -->
-      <section class="part reveal" id="design">
+      <!-- 04 THE SOLUTION -->
+      <section class="part reveal" id="solution">
         <span class="num">04</span>
-        <h2>Design Approach</h2>
-        <p class="lead">Friendly, simple and easy for anyone to pick up on the first try.</p>
+        <h2>The Solution</h2>
+        <p class="lead">One calm, responsive workspace uniting courses, library materials, student tools, and admin operations.</p>
 
-        <figure class="media wide">
-          <div class="ph"><b>Style board</b>Warm colours, clear type and simple components for a community feel · 2100 × 900 px</div>
-        </figure>
+        <article class="decision">
+          <span class="tag">01 · Dashboard &amp; Theme System</span>
+          <h3>Dashboard &amp; Theme System</h3>
+          <p class="t">Seamless light/dark workspace with consistent theme persistence, flicker-free icon loading, and slide-over drawers for preferences and notifications.</p>
 
-        <div class="twocol">
-          <div><h3>Keeping it simple</h3><p class="t">Navigation is limited to a few clear areas, with courses first, so a new student never gets lost.</p></div>
-          <div><h3>Fitting the community</h3><p class="t">The look is warm and welcoming rather than corporate, which suits a community project.</p></div>
-        </div>
+          <p class="subhead">Primary Workspace (Desktop &amp; Mobile)</p>
+          <div class="showcase-card device-pair">
+            <figure class="media fit">
+              <img src="case-study-shots/studyhub-dashboard-dark.webp" alt="StudyHub desktop dashboard in dark mode showing course progress, quick stats, and navigation" width="2880" height="1800" loading="lazy" />
+              <figcaption>Desktop dashboard — Dark mode default</figcaption>
+            </figure>
+            <figure class="media fit mobile-shot">
+              <img src="case-study-shots/studyhub-mobile-dashboard-dark.webp" alt="StudyHub mobile dashboard in dark mode with sticky top bar and responsive cards" width="780" height="1688" loading="lazy" />
+              <figcaption>Mobile dashboard</figcaption>
+            </figure>
+          </div>
+
+          <p class="subhead">Light &amp; Dark Theme Adaptation</p>
+          <div class="showcase-card theme-strip">
+            <div class="theme-col">
+              <figure class="media fit">
+                <img src="case-study-shots/studyhub-dashboard-dark.webp" alt="StudyHub dashboard in dark mode" width="2880" height="1800" loading="lazy" />
+                <figcaption>Dashboard — Dark</figcaption>
+              </figure>
+              <figure class="media fit">
+                <img src="case-study-shots/studyhub-dashboard-light.webp" alt="StudyHub dashboard in light mode" width="2880" height="1800" loading="lazy" />
+                <figcaption>Dashboard — Light</figcaption>
+              </figure>
+            </div>
+            <div class="theme-col">
+              <figure class="media fit">
+                <img src="case-study-shots/studyhub-courses-dark.webp" alt="StudyHub courses overview in dark mode" width="2880" height="1800" loading="lazy" />
+                <figcaption>Courses — Dark</figcaption>
+              </figure>
+              <figure class="media fit">
+                <img src="case-study-shots/studyhub-courses-light.webp" alt="StudyHub courses overview in light mode" width="2880" height="1800" loading="lazy" />
+                <figcaption>Courses — Light</figcaption>
+              </figure>
+            </div>
+            <div class="theme-col">
+              <figure class="media fit">
+                <img src="case-study-shots/studyhub-library-dark.webp" alt="StudyHub digital library in dark mode" width="2880" height="1800" loading="lazy" />
+                <figcaption>Library — Dark</figcaption>
+              </figure>
+              <figure class="media fit">
+                <img src="case-study-shots/studyhub-library-light.webp" alt="StudyHub digital library in light mode" width="2880" height="1800" loading="lazy" />
+                <figcaption>Library — Light</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <p class="subhead">Interactive Drawers &amp; Preferences</p>
+          <div class="showcase-card ba">
+            <figure class="media fit">
+              <img src="case-study-shots/studyhub-settings-dark.webp" alt="StudyHub settings panel in dark mode for theme and account preferences" width="2880" height="1800" loading="lazy" />
+              <figcaption>Settings &amp; theme preferences</figcaption>
+            </figure>
+            <figure class="media fit">
+              <img src="case-study-shots/studyhub-notifications-dark.webp" alt="StudyHub notifications drawer in dark mode showing recent academic updates" width="2880" height="1800" loading="lazy" />
+              <figcaption>Notifications drawer</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="decision">
+          <span class="tag">02 · Distraction-Free Learning</span>
+          <h3>Distraction-Free Learning</h3>
+          <p class="t">Structured course directory paired with a focused lecture video player that removes external YouTube links and clickable titles so students stay inside the app.</p>
+
+          <p class="subhead">Courses Overview</p>
+          <div class="showcase-card">
+            <figure class="media fit">
+              <img src="case-study-shots/studyhub-courses-dark.webp" alt="StudyHub courses overview page in dark mode listing active semester courses" width="2880" height="1800" loading="lazy" />
+              <figcaption>18 active courses organized for quick semester navigation</figcaption>
+            </figure>
+          </div>
+
+          <p class="subhead">Active Lecture Showcase</p>
+          <div class="showcase-card">
+            <figure class="media fit">
+              <img src="case-study-shots/studyhub-video-player-dark.webp" alt="StudyHub distraction-free lecture video player in dark mode" width="2880" height="1800" loading="lazy" />
+              <figcaption>Distraction-free lecture player keeping students focused inside StudyHub</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="decision">
+          <span class="tag">03 · Library &amp; Student Tools</span>
+          <h3>Library &amp; Student Tools</h3>
+          <p class="t">317+ Library PDFs, interactive Quizzes, CGPA Calculator, StudyBuddy AI, Community Forum, and daily Motivation—engineered for fast, responsive study sessions on both desktop and mobile.</p>
+
+          <p class="subhead">Digital Library (Desktop &amp; Mobile)</p>
+          <div class="showcase-card device-pair">
+            <figure class="media fit">
+              <img src="case-study-shots/studyhub-library-dark.webp" alt="StudyHub digital library on desktop in dark mode showing categorized PDFs" width="2880" height="1800" loading="lazy" />
+              <figcaption>Digital Library — 317+ organized study materials</figcaption>
+            </figure>
+            <figure class="media fit mobile-shot">
+              <img src="case-study-shots/studyhub-mobile-library-dark.webp" alt="StudyHub digital library on mobile in dark mode" width="780" height="1688" loading="lazy" />
+              <figcaption>Mobile library</figcaption>
+            </figure>
+          </div>
+
+          <p class="subhead">Practice Quizzes (Desktop &amp; Mobile)</p>
+          <div class="showcase-card device-pair">
+            <figure class="media fit">
+              <img src="case-study-shots/studyhub-quizzes-dark.webp" alt="StudyHub practice quizzes interface on desktop in dark mode" width="2880" height="1800" loading="lazy" />
+              <figcaption>Quizzes — Past questions &amp; practice tests</figcaption>
+            </figure>
+            <figure class="media fit mobile-shot">
+              <img src="case-study-shots/studyhub-mobile-quizzes-dark.webp" alt="StudyHub practice quizzes interface on mobile in dark mode" width="780" height="1688" loading="lazy" />
+              <figcaption>Mobile quizzes</figcaption>
+            </figure>
+          </div>
+
+          <p class="subhead">Student Tools &amp; Community</p>
+          <div class="grid2">
+            <div class="showcase-card compact">
+              <figure class="media fit">
+                <img src="case-study-shots/studyhub-cgpa-dark.webp" alt="StudyHub CGPA calculator in dark mode" width="2880" height="1800" loading="lazy" />
+                <figcaption>CGPA Calculator</figcaption>
+              </figure>
+            </div>
+            <div class="showcase-card compact">
+              <figure class="media fit">
+                <img src="case-study-shots/studyhub-studybuddy-dark.webp" alt="StudyHub StudyBuddy AI assistant in dark mode" width="2880" height="1800" loading="lazy" />
+                <figcaption>StudyBuddy AI</figcaption>
+              </figure>
+            </div>
+            <div class="showcase-card compact">
+              <figure class="media fit">
+                <img src="case-study-shots/studyhub-forum-dark.webp" alt="StudyHub student community forum in dark mode" width="2880" height="1800" loading="lazy" />
+                <figcaption>Community Forum</figcaption>
+              </figure>
+            </div>
+            <div class="showcase-card compact">
+              <figure class="media fit">
+                <img src="case-study-shots/studyhub-motivation-dark.webp" alt="StudyHub daily motivation view in dark mode" width="2880" height="1800" loading="lazy" />
+                <figcaption>Daily Motivation</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="decision">
+          <span class="tag">04 · Admin &amp; Backend</span>
+          <h3>Admin &amp; Backend</h3>
+          <p class="t">Admin Dashboard for managing tutors, courses, library materials, and group moderation, powered by production authentication, database storage, and automated emails for contact forms and password resets.</p>
+          <div class="showcase-card" style="margin-top: 26px;">
+            <figure class="media fit">
+              <img src="case-study-shots/studyhub-admin-dark.webp" alt="StudyHub admin dashboard in dark mode for managing tutors, courses, library materials, and moderation" width="2880" height="1800" loading="lazy" />
+              <figcaption>Admin Dashboard — Tutors, courses, library &amp; moderation controls</figcaption>
+            </figure>
+          </div>
+        </article>
       </section>
 
-      <!-- 05 KEY SCREENS -->
-      <section class="part reveal" id="screens">
+      <!-- 05 OUTCOMES -->
+      <section class="part reveal" id="outcomes">
         <span class="num">05</span>
-        <h2>Key Screens</h2>
-        <p class="lead">The key screens: home, a lesson and a community.</p>
+        <h2>Outcomes</h2>
+        <p class="lead">A live, responsive academic platform serving students across mobile and desktop.</p>
 
-        <div class="stage">
-          <div class="grid3">
-            <div class="ph" style="--r:9/19"><b>Home</b>Courses front and center, with progress and upcoming lessons · 900 × 1900</div>
-            <div class="ph" style="--r:9/19"><b>Lesson</b>Video player with materials and notes below · 900 × 1900</div>
-            <div class="ph" style="--r:9/19"><b>Community</b>Course groups and discussions in one feed · 900 × 1900</div>
-          </div>
-        </div>
-
-        <div class="screens">
-          <div class="pair">
-            <figure class="media"><div class="ph"><b>Course page</b>Lessons, materials and community for one course together · 1600 × 1000</div><figcaption>Everything for one course, in one place.</figcaption></figure>
-            <figure class="media"><div class="ph"><b>Materials</b>Notes, documents and assignments grouped by lesson · 1000 × 1000</div><figcaption>Notes and assignments, ready to open.</figcaption></figure>
-          </div>
+        <div class="stats">
+          <div class="stat"><strong>Live</strong><span>Live at <code>studyhub.rcffuta.com</code> across a responsive mobile and desktop platform.</span></div>
+          <div class="stat"><strong>317+</strong><span>Study materials organized in the Digital Library for quick semester access.</span></div>
+          <div class="stat"><strong>18</strong><span>Active courses with distraction-free lectures, quizzes, and study tools.</span></div>
         </div>
       </section>
 
-      <!-- 06 IMPACT -->
-      <section class="part reveal" id="impact">
+      <!-- 06 LEARNINGS -->
+      <section class="part reveal" id="learnings">
         <span class="num">06</span>
-        <h2>Impact</h2>
-        <p class="lead">StudyHub gives students one place to watch, read and connect.</p>
+        <h2>Learnings</h2>
+        <p class="lead">Three lessons from designing, engineering, and shipping StudyHub.</p>
 
-        <div class="twocol">
-          <div><h3>What I learned</h3><p class="t">A community product has to feel welcoming first. Friendly, clear design mattered as much as the features.</p></div>
-          <div><h3>What I would do next</h3><p class="t">Test with a small group of students, and add reminders for upcoming lessons.</p></div>
-        </div>
+        <ul class="learn">
+          <li><i>1</i><div><b>Designing thoughtful guardrails around third-party video embeds</b><p>You can't always style inside a cross-origin iframe, so thoughtful overlay architecture lets you preserve playback and controls while still protecting the student's focus.</p></div></li>
+          <li><i>2</i><div><b>Subtle polish compounds into user trust</b><p>Intentional icon loading, consistent themes across tabs, and smooth mobile interactions might seem minor individually, but together they turn an early concept into a product students trust.</p></div></li>
+          <li><i>3</i><div><b>The discipline of shipping a real product for an organization</b><p>Shipping for RCF FUTA reinforced clean branching, environment hygiene, and coordinating production handoffs so the platform stays reliable for real students.</p></div></li>
+        </ul>
       </section>
 
     </main>
@@ -163,11 +305,12 @@
     <div class="next-in">
       <div>
         <small>Next project</small>
-        <h2>Pflux</h2>
+        <h2>OceanPieces</h2>
       </div>
-      <a class="go" href="case-pflux.html">View case study <span aria-hidden="true">→</span></a>
+      <a class="go" href="case-ocean.html">View case study <span aria-hidden="true">→</span></a>
     </div>
   </aside>
+
   <script src="js/case-study.js"></script>
   <script src="js/text-roll.js"></script>
 </body>

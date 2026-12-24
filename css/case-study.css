@@ -263,6 +263,67 @@ body.case-pflux #overview .media { margin-bottom: 56px; }
 .ba .media { margin-top: 0; }
 .ba figcaption b { color: var(--ink); font-weight: 600; }
 
+/* ---------- StudyHub showcase layouts ---------- */
+.showcase-card {
+  background: #FBF1EB;
+  padding: 40px;
+  border-radius: 18px;
+}
+.showcase-card.compact {
+  padding: 28px;
+}
+.showcase-card .media {
+  margin-top: 0;
+}
+.showcase-card .media img {
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  border: 0;
+}
+.showcase-card .mobile-shot img {
+  border-radius: 14px;
+}
+.showcase-card figcaption {
+  margin-top: 12px;
+  color: #5c534c;
+}
+
+.device-pair {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 3.46fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.device-pair .media { margin-top: 0; }
+
+.subhead {
+  margin-top: 34px;
+  margin-bottom: 12px;
+  font-family: var(--head);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.subhead + .ba,
+.subhead + .device-pair,
+.subhead + .grid2,
+.subhead + .theme-strip,
+.subhead + .showcase-card { margin-top: 0; }
+
+.theme-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.theme-col {
+  display: grid;
+  gap: 14px;
+}
+.theme-col .media { margin-top: 0; }
+.theme-col figcaption { font-size: 12.5px; }
+
 .stage { margin-top: 40px; padding: 40px; border-radius: 18px; background: linear-gradient(160deg, var(--stage-from), var(--brand)); }
 .stage .grid3 { margin-top: 0; }
 .grid4, .grid5 { display: grid; }
@@ -453,7 +514,10 @@ body.case-baseconnect .screens { display: flex; flex-direction: column; gap: 40p
   .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
   .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .hero .media { --r: 4 / 3; }
-  .cards, .grid2, .grid3, .stats, .ba { grid-template-columns: 1fr; }
+  .cards, .grid2, .grid3, .stats, .ba, .theme-strip { grid-template-columns: 1fr; }
+  .showcase-card, .showcase-card.compact { padding: 20px; border-radius: 16px; }
+  .device-pair { grid-template-columns: 1fr; gap: 20px; }
+  .device-pair .mobile-shot { max-width: 280px; width: 100%; margin: 0 auto; }
   .pagemap { grid-template-columns: 1fr 1fr; }
   .modules, .specimen { grid-template-columns: 1fr; }
   .swatches { grid-template-columns: repeat(2, 1fr); }
