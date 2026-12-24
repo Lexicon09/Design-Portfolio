@@ -103,7 +103,8 @@ const PROJECTS = [
 
   host.innerHTML = list.map((p, i) => {
     const media = p.video
-      ? `<video poster="${p.poster}" muted loop playsinline webkit-playsinline preload="metadata" aria-label="${p.title}">
+      ? `<img class="shot-poster" src="${p.poster}" alt="" aria-hidden="true" />
+         <video poster="${p.poster}" muted loop playsinline webkit-playsinline preload="metadata" aria-label="${p.title}">
           <source src="${p.video}.webm" type="video/webm" />
           <source src="${p.video}.mp4" type="video/mp4" />
         </video>`
@@ -111,7 +112,9 @@ const PROJECTS = [
       ? `<img src="${p.img}" alt="${p.title}" />`
       : p.kind === "browser" ? browser
       : `<div class="phones">${phone("")}${phone("main")}${phone("")}</div>`;
+    const hasMedia = Boolean(p.video || p.img);
     const dark = p.dark ? "--ph:#161616;--bar:rgba(255,255,255,0.14);" : "";
+    const bgStyle = hasMedia ? "" : `--g:${p.g};`;
     const isExternal = /^https?:\/\//i.test(p.href || "");
     const targetAttrs = isExternal ? ' target="_blank" rel="noopener"' : "";
     const linkLabel = isExternal ? `Visit ${p.title}` : `View ${p.title} case study`;
@@ -120,7 +123,7 @@ const PROJECTS = [
       : `<a class="case-link" href="${p.href || '#'}"${targetAttrs} aria-label="${linkLabel}"></a>`;
     return `
     <article class="case reveal" style="transition-delay:${(i % 2) * 120}ms">
-      <div class="shot" style="--g:${p.g};--a:${p.a};${dark}">
+      <div class="shot${hasMedia ? " has-media" : ""}" style="${bgStyle}--a:${p.a};${dark}">
         ${media}
         <span class="go" aria-hidden="true">↗</span>
       </div>
